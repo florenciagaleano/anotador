@@ -19,13 +19,15 @@ export default function Home() {
           <span className="text-lg">Planilla para 2 a 6 jugadores.</span>
         </Link>
       </nav>
-      <p className="mt-auto text-center text-sm opacity-70">
+      <p className="mt-auto pt-8 text-center text-sm opacity-70">
         Tus partidas quedan guardadas solo en este teléfono.{' '}
         <Link href="/privacidad/" className="underline">Privacidad</Link>
       </p>
       <p className="text-center text-sm opacity-70">
         <OpcionesPrivacidad />
       </p>
+      {/* Banner solo acá, lejos de los botones de juego (AdMob: clics accidentales). */}
+      <div className="h-6" />
       <Banner />
     </main>
   );

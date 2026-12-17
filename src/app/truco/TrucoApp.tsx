@@ -2,7 +2,6 @@
 import { useState } from 'react';
 import { Encabezado } from '@/components/Encabezado';
 import { Palitos } from '@/components/Palitos';
-import { Banner } from '@/components/Banner';
 import { alTerminarPartida } from '@/lib/anuncios';
 import { usePartida } from '@/components/usePartida';
 import { esTruco } from '@/lib/storage';
@@ -58,7 +57,6 @@ function Nueva({ onEmpezar }: { onEmpezar: (s: TrucoState) => void }) {
           Empezar
         </button>
       </form>
-      <Banner />
     </main>
   );
 }

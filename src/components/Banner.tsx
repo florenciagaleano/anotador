@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { abrirOpcionesPrivacidad, alCambiarOpcionesPrivacidad, hayOpcionesPrivacidad, mostrarBanner, ocultarBanner } from '@/lib/anuncios';
 
-/** Muestra el banner mientras esta pantalla esté abierta. Solo en pantallas sin partida en juego. */
+/** Muestra el banner mientras esta pantalla esté abierta. Solo se usa en el inicio. */
 export function Banner() {
   useEffect(() => {
     void mostrarBanner();

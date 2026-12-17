@@ -1,6 +1,6 @@
 'use client';
 // Anuncios con AdMob. Solo hacen algo dentro de la app Android (Capacitor); en la web no hacen nada.
-// Reglas: banner solo en pantallas sin partida (inicio y configuración), intersticial solo al
+// Reglas: banner solo en el inicio (lejos de los botones de juego), intersticial solo al
 // terminar una partida y con pausa mínima (anuncios-config.ts). Consentimiento con UMP antes de pedir anuncios.
 import { Capacitor } from '@capacitor/core';
 import { storageKey } from './app';
@@ -16,6 +16,8 @@ type AdMobModulo = typeof import('@capacitor-community/admob');
 let modulo: Promise<AdMobModulo | null> | null = null;
 let intersticialListo = false;
 let opcionesPrivacidad = false;
+/** Si la pantalla con banner sigue abierta. Evita que un banner pendiente aparezca sobre el tablero. */
+let bannerPedido = false;
 const avisos = new Set<() => void>();
 
 function nativo(): boolean {
@@ -60,8 +62,9 @@ export function iniciarAnuncios(): Promise<AdMobModulo | null> {
 }
 
 export async function mostrarBanner(): Promise<void> {
+  bannerPedido = true;
   const m = await iniciarAnuncios();
-  if (!m) return;
+  if (!m || !bannerPedido) return;
   try {
     await m.AdMob.showBanner({
       adId: ids.banner,
@@ -69,12 +72,15 @@ export async function mostrarBanner(): Promise<void> {
       adSize: m.BannerAdSize.ADAPTIVE_BANNER,
       position: m.BannerAdPosition.BOTTOM_CENTER,
     });
+    // Si mientras cargaba la persona ya se fue del inicio, lo sacamos.
+    if (!bannerPedido) await m.AdMob.removeBanner();
   } catch {
     // nada
   }
 }
 
 export async function ocultarBanner(): Promise<void> {
+  bannerPedido = false;
   if (!modulo) return;
   const m = await modulo;
   try {

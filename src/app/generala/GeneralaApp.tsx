@@ -2,7 +2,6 @@
 import { useState } from 'react';
 import { Encabezado } from '@/components/Encabezado';
 import { usePartida } from '@/components/usePartida';
-import { Banner } from '@/components/Banner';
 import { alTerminarPartida } from '@/lib/anuncios';
 import { esGenerala } from '@/lib/storage';
 import {
@@ -81,7 +80,6 @@ function Nueva({ onEmpezar }: { onEmpezar: (s: GeneralaState) => void }) {
           Empezar
         </button>
       </form>
-      <Banner />
     </main>
   );
 }
