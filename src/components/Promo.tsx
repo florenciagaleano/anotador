@@ -8,6 +8,10 @@ function abrir(e: React.MouseEvent, url: string) {
   void abrirLink(url);
 }
 
+function Gratis({ className }: { className: string }) {
+  return <span className={`rounded-full px-2 py-0.5 font-semibold ${className}`}>Gratis</span>;
+}
+
 /** Anuncio propio chico, en el lugar del banner. */
 export function PromoChica({ promo }: { promo: Promo }) {
   const url = linkPromo(promo, APP_ACTUAL);
@@ -22,10 +26,13 @@ export function PromoChica({ promo }: { promo: Promo }) {
       <img src={promo.marca} alt="" width={48} height={48} className="h-10 w-10 shrink-0 object-contain" />
       <span className="min-w-0 flex-1">
         <span className="block text-xs text-slate-500">Nuestras apps</span>
-        <span className="block text-lg font-bold leading-tight text-[#1e3a5f]">{promo.nombre}</span>
+        <span className="flex items-center gap-2 text-lg font-bold leading-tight text-[#1e3a5f]">
+          {promo.nombre}
+          {promo.gratis && <Gratis className="bg-emerald-100 text-xs text-emerald-800" />}
+        </span>
         <span className="block text-sm leading-snug text-slate-600">{promo.textoChico}</span>
       </span>
-      <span className="shrink-0 whitespace-nowrap rounded-full bg-[#1e3a5f] px-3 py-2 text-sm font-bold text-white">{promo.botonChico}</span>
+      <span className="shrink-0 whitespace-nowrap rounded-full bg-[#1e3a5f] px-3 py-2 text-sm font-bold text-white">{promo.accion}</span>
     </a>
   );
 }
@@ -72,7 +79,10 @@ export function PromoGrande() {
         <div className="mx-auto mt-6 flex h-28 w-28 items-center justify-center rounded-full bg-white/95">
           <img src={promo.marca} alt="" width={80} height={80} className="h-20 w-20 object-contain" />
         </div>
-        <p id="promo-nombre" className="mt-4 text-4xl font-bold drop-shadow">{promo.nombre}</p>
+        <p className="mt-4 flex flex-wrap items-center justify-center gap-3">
+          <span id="promo-nombre" className="text-4xl font-bold drop-shadow">{promo.nombre}</span>
+          {promo.gratis && <Gratis className="bg-white/90 text-base text-emerald-800" />}
+        </p>
         <p className="mt-2 text-xl drop-shadow">{promo.textoGrande}</p>
         <a
           href={url}
@@ -88,7 +98,7 @@ export function PromoGrande() {
           }}
           className="mt-6 inline-block rounded-full bg-amber-400 px-8 py-3 text-xl font-bold text-[#1e3a5f] active:scale-95"
         >
-          {promo.botonGrande}
+          {promo.accion}
         </a>
       </div>
     </div>

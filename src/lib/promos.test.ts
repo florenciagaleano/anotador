@@ -10,6 +10,15 @@ describe('catálogo', () => {
     expect(g).toBeDefined();
     expect(linkPromo(g!, 'anotador')).toBe('https://garpa-amigo.netlify.app/?utm_source=anotador&utm_medium=promo');
   });
+  it('botón "Abrir" o "Instalar" y etiqueta "Gratis"; nada de "probá"', () => {
+    const g = PROMOS.find((p) => p.app === 'garpa-amigo')!;
+    expect(g.accion).toBe('Abrir');
+    expect(g.gratis).toBe(true);
+    for (const p of PROMOS) {
+      expect(['Abrir', 'Instalar']).toContain(p.accion);
+      expect(JSON.stringify(p)).not.toMatch(/prob[aá]/i);
+    }
+  });
   it('todos los links son https y las imágenes son locales', () => {
     for (const p of PROMOS) {
       expect(new URL(p.url).protocol).toBe('https:');

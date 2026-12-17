@@ -14,8 +14,10 @@ export interface Promo {
   textoChico: string;
   /** Texto del anuncio grande. */
   textoGrande: string;
-  botonChico: string;
-  botonGrande: string;
+  /** Texto del botón, igual en los dos tamaños: "Abrir" mientras apunta a la web; "Instalar" cuando apunte a Play. */
+  accion: 'Abrir' | 'Instalar';
+  /** Muestra la etiqueta chica "Gratis" al lado del nombre. */
+  gratis: boolean;
   /** Link sin UTM; los UTM los agrega linkPromo. Solo https. */
   url: string;
   /** Símbolo con fondo transparente (servido desde public/). */
@@ -31,8 +33,8 @@ export const PROMOS: readonly Promo[] = [
     nombre: 'Garpa Amigo',
     textoChico: 'Dividí gastos con amigos, sin cuentas raras',
     textoGrande: 'Dividí los gastos del viaje sin peleas',
-    botonChico: 'Dividí GRATIS',
-    botonGrande: 'Dividí GRATIS',
+    accion: 'Abrir',
+    gratis: true,
     // Cuando esté en Play: https://play.google.com/store/apps/details?id=com.garpaamigo.app&referrer=...
     url: 'https://garpa-amigo.netlify.app/',
     marca: '/promos/garpa-amigo-marca.webp',
