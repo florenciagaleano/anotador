@@ -6,8 +6,9 @@ export const IDS_PRUEBA = {
   intersticial: 'ca-app-pub-3940256099942544/1033173712',
 } as const;
 
-/** Pausa mínima entre dos intersticiales (además, solo se muestran al terminar una partida). */
-export const PAUSA_INTERSTICIAL_MS = 3 * 60 * 1000;
+/** Anuncio grande (al pasar a la partida siguiente): cada 3 partidas y como mucho uno cada 10 minutos (Flor, 17/12; AN-05). */
+export const CADA_PARTIDAS = 3;
+export const PAUSA_GRANDE_MS = 10 * 60 * 1000;
 
 const ID_BLOQUE = /^ca-app-pub-\d{16}\/\d{10}$/;
 
@@ -30,8 +31,50 @@ export function idsAnuncios(env: { banner?: string; intersticial?: string }): Id
   return { ...IDS_PRUEBA, prueba: true };
 }
 
-export function puedeMostrarIntersticial(ahora: number, ultimo: number | null): boolean {
-  if (ultimo === null || !Number.isFinite(ultimo)) return true;
-  const pasado = ahora - ultimo;
-  return pasado >= PAUSA_INTERSTICIAL_MS;
+export type Fuente = 'admob' | 'propio';
+
+/**
+ * Qué anuncio va en cada lugar (banner chico o grande).
+ * Sin IDs reales: siempre el propio ("Nuestras apps"), nunca los de prueba de AdMob.
+ * Con IDs reales: AdMob primero; si no hay anuncio listo (sin relleno, sin consentimiento, error), el propio.
+ */
+export function elegirFuente({ idsReales, admobListo }: { idsReales: boolean; admobListo: boolean }): Fuente {
+  return idsReales && admobListo ? 'admob' : 'propio';
+}
+
+/** Lo que se guarda en el teléfono para contar partidas y espaciar el anuncio grande. */
+export interface Frecuencia {
+  /** Partidas terminadas desde el último anuncio grande. */
+  partidas: number;
+  /** Cuándo se mostró el último (ms), o null si nunca. */
+  ultimo: number | null;
+}
+
+export const FRECUENCIA_INICIAL: Frecuencia = { partidas: 0, ultimo: null };
+const TOPE_PARTIDAS = 10_000;
+
+/** Se llama al pasar a la partida siguiente. Dice si toca el anuncio grande y devuelve el nuevo estado. */
+export function registrarPartida(f: Frecuencia, ahora: number): { mostrar: boolean; frecuencia: Frecuencia } {
+  const partidas = Math.min(f.partidas + 1, TOPE_PARTIDAS);
+  // Si el reloj volvió para atrás (ultimo > ahora), pasado es negativo y no se muestra.
+  const pasoLaPausa = f.ultimo === null || ahora - f.ultimo >= PAUSA_GRANDE_MS;
+  if (partidas >= CADA_PARTIDAS && pasoLaPausa) {
+    return { mostrar: true, frecuencia: { partidas: 0, ultimo: ahora } };
+  }
+  return { mostrar: false, frecuencia: { partidas, ultimo: f.ultimo } };
+}
+
+/** Lee lo guardado; cualquier cosa rara vuelve al estado inicial. */
+export function leerFrecuencia(texto: string | null): Frecuencia {
+  if (texto === null) return FRECUENCIA_INICIAL;
+  try {
+    const v: unknown = JSON.parse(texto);
+    if (typeof v !== 'object' || v === null || Array.isArray(v)) return FRECUENCIA_INICIAL;
+    const { partidas, ultimo } = v as Record<string, unknown>;
+    if (typeof partidas !== 'number' || !Number.isInteger(partidas) || partidas < 0) return FRECUENCIA_INICIAL;
+    if (ultimo !== null && (typeof ultimo !== 'number' || !Number.isFinite(ultimo))) return FRECUENCIA_INICIAL;
+    return { partidas: Math.min(partidas, CADA_PARTIDAS), ultimo };
+  } catch {
+    return FRECUENCIA_INICIAL;
+  }
 }

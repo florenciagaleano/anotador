@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { APP_NAME } from '@/lib/app';
+import { PromoGrande } from '@/components/Promo';
 
 export const metadata: Metadata = {
   title: APP_NAME,
@@ -17,7 +18,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es-AR">
-      <body className="min-h-dvh antialiased">{children}</body>
+      <body className="min-h-dvh antialiased">
+        {children}
+        <PromoGrande />
+      </body>
     </html>
   );
 }

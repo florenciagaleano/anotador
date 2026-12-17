@@ -10,7 +10,8 @@ Brain, pendientes y decisiones viven en el repo hermano `../taller` (`brain/anot
 
 ## Estructura
 - `src/lib/truco.ts`, `src/lib/generala.ts` — reglas puras, sin React. Todo cambio de reglas va con test.
-- `src/lib/` — persistencia, anuncios (envoltorio que en la web no hace nada).
+- `src/lib/` — persistencia y anuncios. `anuncios-config.ts`: reglas puras (frecuencia del grande, `elegirFuente`). `promos.ts`: catálogo de anuncios propios ("Nuestras apps"; una app nunca se promociona a sí misma).
+- Sin IDs reales de AdMob se muestran solo los anuncios propios; con IDs reales, AdMob primero y el propio de respaldo.
 - `src/app/` — pantallas. Mobile-first, botones grandes, español rioplatense.
 
 ## Comandos

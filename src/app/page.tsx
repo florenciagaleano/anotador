@@ -26,7 +26,7 @@ export default function Home() {
       <p className="text-center text-sm opacity-70">
         <OpcionesPrivacidad />
       </p>
-      {/* Banner solo acá, lejos de los botones de juego (AdMob: clics accidentales). */}
+      {/* Banner (AdMob o anuncio propio) solo acá, lejos de los botones de juego (AdMob: clics accidentales). */}
       <div className="h-6" />
       <Banner />
     </main>

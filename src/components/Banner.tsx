@@ -1,24 +1,32 @@
 'use client';
-import { useEffect, useState } from 'react';
-import { abrirOpcionesPrivacidad, alCambiarOpcionesPrivacidad, hayOpcionesPrivacidad, mostrarBanner, ocultarBanner } from '@/lib/anuncios';
+import { useEffect, useSyncExternalStore } from 'react';
+import {
+  abrirOpcionesPrivacidad,
+  fuenteDelBanner,
+  hayOpcionesPrivacidad,
+  mostrarBanner,
+  ocultarBanner,
+  suscribirAnuncios,
+} from '@/lib/anuncios';
+import { APP_ACTUAL, elegirPromo } from '@/lib/promos';
+import { PromoChica } from './Promo';
 
-/** Muestra el banner mientras esta pantalla esté abierta. Solo se usa en el inicio. */
+/** Lugar del banner, solo en el inicio: AdMob (si hay IDs reales y anuncio) o el anuncio propio. */
 export function Banner() {
   useEffect(() => {
     void mostrarBanner();
     return () => void ocultarBanner();
   }, []);
-  // Reserva el lugar del banner (que se dibuja encima del WebView, abajo de todo).
+  const fuente = useSyncExternalStore(suscribirAnuncios, fuenteDelBanner, () => 'propio' as const);
+  const promo = elegirPromo(APP_ACTUAL, 0);
+  if (fuente === 'propio') return promo ? <PromoChica promo={promo} /> : null;
+  // Reserva el lugar del banner de AdMob (que se dibuja encima del WebView, abajo de todo).
   return <div aria-hidden="true" style={{ height: 'var(--alto-banner, 0px)' }} />;
 }
 
 /** Botón para cambiar el consentimiento de anuncios; solo aparece donde la ley lo exige. */
 export function OpcionesPrivacidad() {
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    setVisible(hayOpcionesPrivacidad());
-    return alCambiarOpcionesPrivacidad(() => setVisible(hayOpcionesPrivacidad()));
-  }, []);
+  const visible = useSyncExternalStore(suscribirAnuncios, hayOpcionesPrivacidad, () => false);
   if (!visible) return null;
   return (
     <button onClick={() => void abrirOpcionesPrivacidad()} className="underline">

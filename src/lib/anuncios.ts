@@ -1,16 +1,18 @@
 'use client';
-// Anuncios con AdMob. Solo hacen algo dentro de la app Android (Capacitor); en la web no hacen nada.
-// Reglas: banner solo en el inicio (lejos de los botones de juego), intersticial solo al
-// terminar una partida y con pausa mínima (anuncios-config.ts). Consentimiento con UMP antes de pedir anuncios.
+// Anuncios. Dos lugares: chico (lugar del banner, solo en el inicio) y grande (al pasar a la partida
+// siguiente, con la frecuencia de anuncios-config.ts). En cada lugar elegirFuente decide:
+//  - sin IDs reales de AdMob → anuncio propio ("Nuestras apps", promos.ts); ni se carga el SDK;
+//  - con IDs reales → AdMob primero (con consentimiento UMP) y el propio de respaldo si no hay anuncio.
 import { Capacitor } from '@capacitor/core';
 import { storageKey } from './app';
-import { idsAnuncios, puedeMostrarIntersticial } from './anuncios-config';
+import { elegirFuente, idsAnuncios, leerFrecuencia, registrarPartida, type Fuente } from './anuncios-config';
+import { APP_ACTUAL, elegirPromo, type Promo } from './promos';
 
 const ids = idsAnuncios({
   banner: process.env.NEXT_PUBLIC_ADMOB_BANNER_ID,
   intersticial: process.env.NEXT_PUBLIC_ADMOB_INTERSTITIAL_ID,
 });
-const CLAVE_ULTIMO = storageKey('ultimo-intersticial');
+const CLAVE_FRECUENCIA = storageKey('anuncio-grande');
 
 type AdMobModulo = typeof import('@capacitor-community/admob');
 let modulo: Promise<AdMobModulo | null> | null = null;
@@ -18,10 +20,30 @@ let intersticialListo = false;
 let opcionesPrivacidad = false;
 /** Si la pantalla con banner sigue abierta. Evita que un banner pendiente aparezca sobre el tablero. */
 let bannerPedido = false;
+let fuenteBanner: Fuente = 'propio';
+let promoGrande: Promo | null = null;
+let vecesGrande = 0;
 const avisos = new Set<() => void>();
+
+function avisar() {
+  avisos.forEach((f) => f());
+}
+
+/** Suscripción para los componentes (useSyncExternalStore). */
+export function suscribirAnuncios(f: () => void): () => void {
+  avisos.add(f);
+  return () => avisos.delete(f);
+}
 
 function nativo(): boolean {
   return typeof window !== 'undefined' && Capacitor.isNativePlatform();
+}
+
+function setFuenteBanner(f: Fuente) {
+  if (fuenteBanner === f) return;
+  fuenteBanner = f;
+  if (f === 'propio') document.documentElement.style.setProperty('--alto-banner', '0px');
+  avisar();
 }
 
 async function preparar(m: AdMobModulo) {
@@ -33,9 +55,9 @@ async function preparar(m: AdMobModulo) {
   }
 }
 
-/** Pide consentimiento (si hace falta) e inicia el SDK. Se llama una sola vez. */
+/** Pide consentimiento (si hace falta) e inicia el SDK. Solo con IDs reales y en Android. Se llama una sola vez. */
 export function iniciarAnuncios(): Promise<AdMobModulo | null> {
-  if (!nativo()) return Promise.resolve(null);
+  if (!nativo() || ids.prueba) return Promise.resolve(null);
   modulo ??= (async () => {
     try {
       const m = await import('@capacitor-community/admob');
@@ -45,26 +67,41 @@ export function iniciarAnuncios(): Promise<AdMobModulo | null> {
         info = await AdMob.showConsentForm();
       }
       opcionesPrivacidad = String(info.privacyOptionsRequirementStatus) === 'REQUIRED';
-      avisos.forEach((f) => f());
+      avisar();
       if (!info.canRequestAds) return null;
-      await AdMob.initialize({ initializeForTesting: ids.prueba });
+      await AdMob.initialize();
       await AdMob.addListener(BannerAdPluginEvents.SizeChanged, (t) => {
         document.documentElement.style.setProperty('--alto-banner', `${Math.ceil(t.height)}px`);
+      });
+      await AdMob.addListener(BannerAdPluginEvents.Loaded, () => {
+        if (bannerPedido) setFuenteBanner(elegirFuente({ idsReales: true, admobListo: true }));
+      });
+      await AdMob.addListener(BannerAdPluginEvents.FailedToLoad, () => {
+        setFuenteBanner(elegirFuente({ idsReales: true, admobListo: false }));
+        void AdMob.removeBanner().catch(() => undefined);
       });
       await AdMob.addListener(InterstitialAdPluginEvents.Dismissed, () => void preparar(m));
       await preparar(m);
       return m;
     } catch {
-      return null; // Sin anuncios no se rompe nada.
+      return null; // Sin AdMob queda el anuncio propio.
     }
   })();
   return modulo;
 }
 
+/** Qué se ve en el lugar del banner: el de AdMob (dibujado encima del WebView) o el propio. */
+export function fuenteDelBanner(): Fuente {
+  return fuenteBanner;
+}
+
 export async function mostrarBanner(): Promise<void> {
   bannerPedido = true;
   const m = await iniciarAnuncios();
-  if (!m || !bannerPedido) return;
+  if (!m || !bannerPedido) {
+    setFuenteBanner('propio');
+    return;
+  }
   try {
     await m.AdMob.showBanner({
       adId: ids.banner,
@@ -75,7 +112,7 @@ export async function mostrarBanner(): Promise<void> {
     // Si mientras cargaba la persona ya se fue del inicio, lo sacamos.
     if (!bannerPedido) await m.AdMob.removeBanner();
   } catch {
-    // nada
+    setFuenteBanner('propio');
   }
 }
 
@@ -88,29 +125,63 @@ export async function ocultarBanner(): Promise<void> {
   } catch {
     // nada
   }
+  fuenteBanner = 'propio';
   document.documentElement.style.setProperty('--alto-banner', '0px');
 }
 
-/** Llamalo cuando la persona pasa de una partida terminada a la siguiente (pausa natural). */
+function contarPartida(): boolean {
+  try {
+    const r = registrarPartida(leerFrecuencia(localStorage.getItem(CLAVE_FRECUENCIA)), Date.now());
+    localStorage.setItem(CLAVE_FRECUENCIA, JSON.stringify(r.frecuencia));
+    return r.mostrar;
+  } catch {
+    return false; // Sin almacenamiento no mostramos nada: mejor de menos que de más.
+  }
+}
+
+/**
+ * Llamalo cuando la persona pasa de una partida terminada a la siguiente (pausa natural).
+ * Cada 3 partidas y como mucho uno cada 10 minutos muestra el anuncio grande.
+ */
 export async function alTerminarPartida(): Promise<void> {
+  if (!contarPartida()) return;
   const m = await iniciarAnuncios();
-  if (!m || !intersticialListo) return;
-  let ultimo: number | null = null;
-  try {
-    const v = localStorage.getItem(CLAVE_ULTIMO);
-    ultimo = v === null ? null : Number(v);
-  } catch {
-    // nada
+  if (elegirFuente({ idsReales: !ids.prueba, admobListo: !!m && intersticialListo }) === 'admob' && m) {
+    try {
+      intersticialListo = false;
+      await m.AdMob.showInterstitial();
+      return;
+    } catch {
+      void preparar(m); // y cae al propio
+    }
   }
-  const ahora = Date.now();
-  if (!puedeMostrarIntersticial(ahora, ultimo)) return;
-  try {
-    intersticialListo = false;
-    await m.AdMob.showInterstitial();
-    localStorage.setItem(CLAVE_ULTIMO, String(ahora));
-  } catch {
-    void preparar(m);
+  promoGrande = elegirPromo(APP_ACTUAL, vecesGrande++);
+  avisar();
+}
+
+/** El anuncio grande propio que hay que mostrar ahora, o null. */
+export function promoGrandeActual(): Promo | null {
+  return promoGrande;
+}
+
+export function cerrarPromoGrande(): void {
+  promoGrande = null;
+  avisar();
+}
+
+/** Abre el link afuera de la app: en Android con el navegador del sistema (Custom Tabs), en la web en otra pestaña. */
+export async function abrirLink(url: string): Promise<void> {
+  if (!url.startsWith('https://')) return;
+  if (nativo()) {
+    try {
+      const { Browser } = await import('@capacitor/browser');
+      await Browser.open({ url });
+      return;
+    } catch {
+      // cae a window.open
+    }
   }
+  window.open(url, '_blank', 'noopener,noreferrer');
 }
 
 /** Si la persona está en una región donde tiene que poder cambiar su consentimiento (UE/RU), true. */
@@ -118,15 +189,10 @@ export function hayOpcionesPrivacidad(): boolean {
   return opcionesPrivacidad;
 }
 
-export function alCambiarOpcionesPrivacidad(f: () => void): () => void {
-  avisos.add(f);
-  return () => avisos.delete(f);
-}
-
 export async function abrirOpcionesPrivacidad(): Promise<void> {
   const m = await iniciarAnuncios();
   try {
-    await (m ?? (await import('@capacitor-community/admob'))).AdMob.showPrivacyOptionsForm();
+    await m?.AdMob.showPrivacyOptionsForm();
   } catch {
     // nada
   }
