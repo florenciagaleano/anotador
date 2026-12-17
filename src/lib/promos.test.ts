@@ -54,3 +54,88 @@ describe('linkPromo', () => {
     expect(u.searchParams.get('a')).toBe('1');
   });
 });
+
+describe('promosPara: casos límite', () => {
+  it('catálogo vacío', () => {
+    expect(promosPara('anotador', [])).toEqual([]);
+    expect(elegirPromo('anotador', 0, [])).toBeNull();
+  });
+  it('el catálogo real nunca incluye a la app actual', () => {
+    expect(PROMOS.some((p) => p.app === 'anotador')).toBe(false);
+    expect(promosPara('anotador').length).toBeGreaterThan(0);
+  });
+  it('desde Garpa Amigo no se ve a sí misma', () => {
+    expect(promosPara('garpa-amigo').some((p) => p.app === 'garpa-amigo')).toBe(false);
+  });
+  it('no muta el catálogo ni devuelve la misma lista', () => {
+    const cat = [propia, otra];
+    const r = promosPara('anotador', cat);
+    expect(cat).toHaveLength(2);
+    expect(r).not.toBe(cat);
+  });
+});
+
+describe('elegirPromo: casos límite', () => {
+  it('un solo elemento: cualquier índice devuelve ese', () => {
+    for (const i of [0, 1, -1, 7, 1e15, Number.MAX_SAFE_INTEGER, Number.NaN, Infinity, -Infinity]) {
+      expect(elegirPromo('anotador', i, [PROMOS[0]])).toBe(PROMOS[0]);
+    }
+  });
+  it('índices negativos rotan sin salirse del rango', () => {
+    const cat = [PROMOS[0], otra];
+    for (const i of [-1, -2, -3, -1001, -Number.MAX_SAFE_INTEGER]) {
+      const r = elegirPromo('anotador', i, cat);
+      expect(cat).toContain(r);
+    }
+  });
+  it('índices enormes o infinitos no rompen', () => {
+    const cat = [PROMOS[0], otra];
+    expect(cat).toContain(elegirPromo('anotador', Number.MAX_SAFE_INTEGER, cat));
+    expect(elegirPromo('anotador', Infinity, cat)?.app).toBe('garpa-amigo');
+    expect(elegirPromo('anotador', -Infinity, cat)?.app).toBe('garpa-amigo');
+  });
+  it('índice fraccionario se trunca y -0 vale 0', () => {
+    const cat = [PROMOS[0], otra];
+    expect(elegirPromo('anotador', 1.9, cat)?.app).toBe('futbol5');
+    expect(elegirPromo('anotador', 0.9, cat)?.app).toBe('garpa-amigo');
+    expect(elegirPromo('anotador', -0, cat)?.app).toBe('garpa-amigo');
+  });
+  it('nunca devuelve la propia aunque el índice caiga en su posición', () => {
+    const cat = [propia, PROMOS[0], propia, otra];
+    for (let i = -6; i <= 6; i++) {
+      expect(elegirPromo('anotador', i, cat)?.app).not.toBe('anotador');
+    }
+  });
+  it('si todas son de la app actual devuelve null con cualquier índice', () => {
+    expect(elegirPromo('anotador', 5, [propia, propia])).toBeNull();
+    expect(elegirPromo('anotador', Number.NaN, [propia])).toBeNull();
+  });
+});
+
+describe('linkPromo: casos límite', () => {
+  it('conserva el hash y la ruta', () => {
+    const p = { ...PROMOS[0], url: 'https://ejemplo.com/a/b#seccion' };
+    const l = linkPromo(p, 'anotador');
+    expect(l.startsWith('https://ejemplo.com/a/b?')).toBe(true);
+    expect(l.endsWith('#seccion')).toBe(true);
+  });
+  it('el origen se refleja en utm_source para otra app', () => {
+    expect(new URL(linkPromo(PROMOS[0], 'futbol5')).searchParams.get('utm_source')).toBe('futbol5');
+  });
+  it('reemplaza utm_medium previo', () => {
+    const p = { ...PROMOS[0], url: 'https://ejemplo.com/?utm_medium=otro&utm_medium=otro2' };
+    expect(new URL(linkPromo(p, 'anotador')).searchParams.getAll('utm_medium')).toEqual(['promo']);
+  });
+  it('un link inválido lanza en vez de devolver basura', () => {
+    expect(() => linkPromo({ ...PROMOS[0], url: 'no es un link' }, 'anotador')).toThrow();
+    expect(() => linkPromo({ ...PROMOS[0], url: '' }, 'anotador')).toThrow();
+  });
+  it('el resultado sigue siendo https para todo el catálogo', () => {
+    for (const p of PROMOS) expect(linkPromo(p, 'anotador').startsWith('https://')).toBe(true);
+  });
+  it('no modifica la promo recibida', () => {
+    const p = { ...PROMOS[0] };
+    linkPromo(p, 'anotador');
+    expect(p.url).toBe(PROMOS[0].url);
+  });
+});
