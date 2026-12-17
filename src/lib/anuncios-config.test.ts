@@ -81,8 +81,9 @@ describe('registrarPartida (anuncio grande)', () => {
     expect(registrarPartida(r.frecuencia, t0 + 61 * min).mostrar).toBe(true);
   });
 
-  it('si el reloj volvió para atrás, no muestra', () => {
-    expect(registrarPartida({ partidas: 2, ultimo: t0 }, t0 - 1000).mostrar).toBe(false);
+  it('si el último quedó en el futuro (reloj corregido), no bloquea: vale la regla de las 3 partidas', () => {
+    expect(registrarPartida({ partidas: 2, ultimo: t0 }, t0 - 1000).mostrar).toBe(true);
+    expect(registrarPartida({ partidas: 1, ultimo: t0 }, t0 - 1000).mostrar).toBe(false);
   });
 });
 
@@ -146,15 +147,16 @@ describe('registrarPartida: casos límite', () => {
   it('partidas negativas (estado corrupto) no muestran antes de tiempo', () => {
     expect(registrarPartida({ partidas: -5, ultimo: null }, t0).mostrar).toBe(false);
   });
-  it('reloj para atrás: sigue contando partidas sin mostrar, y muestra cuando el reloj alcanza ultimo + 10 min', () => {
+  it('reloj para atrás: muestra igual cada 3 partidas, y vuelve a tomar la pausa desde el reloj nuevo', () => {
     let f: Frecuencia = { partidas: 0, ultimo: t0 };
-    for (let i = 0; i < 5; i++) {
-      const r = registrarPartida(f, t0 - 5 * min);
-      expect(r.mostrar).toBe(false);
+    const vistos: boolean[] = [];
+    for (let i = 0; i < 4; i++) {
+      const r = registrarPartida(f, t0 - 60 * min + i * min);
+      vistos.push(r.mostrar);
       f = r.frecuencia;
     }
-    expect(f.ultimo).toBe(t0);
-    expect(registrarPartida(f, t0 + 10 * min).mostrar).toBe(true);
+    expect(vistos).toEqual([false, false, true, false]);
+    expect(f.ultimo).toBe(t0 - 58 * min);
   });
   it('ahora = NaN no muestra con pausa pendiente', () => {
     expect(registrarPartida({ partidas: 5, ultimo: t0 }, Number.NaN).mostrar).toBe(false);
@@ -205,9 +207,9 @@ describe('leerFrecuencia: casos límite', () => {
     const { frecuencia } = registrarPartida({ partidas: 0, ultimo: 100 }, 200);
     expect(leerFrecuencia(JSON.stringify(frecuencia))).toEqual(frecuencia);
   });
-  it('un ultimo en el futuro lejano guardado bloquea el anuncio grande hasta que el reloj lo alcance (documenta el comportamiento)', () => {
+  it('un ultimo guardado en el futuro lejano no bloquea el anuncio grande', () => {
     const f = leerFrecuencia(`{"partidas":3,"ultimo":${Number.MAX_SAFE_INTEGER}}`);
-    expect(registrarPartida(f, 1_000_000_000).mostrar).toBe(false);
+    expect(registrarPartida(f, 1_000_000_000).mostrar).toBe(true);
   });
 });
 

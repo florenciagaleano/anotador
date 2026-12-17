@@ -139,3 +139,10 @@ describe('linkPromo: casos límite', () => {
     expect(p.url).toBe(PROMOS[0].url);
   });
 });
+
+describe('linkPromo: solo https', () => {
+  it('rechaza links que no son https', () => {
+    expect(() => linkPromo({ ...PROMOS[0], url: 'http://garpa-amigo.netlify.app/' }, 'anotador')).toThrow();
+    expect(() => linkPromo({ ...PROMOS[0], url: 'javascript:alert(1)' }, 'anotador')).toThrow();
+  });
+});

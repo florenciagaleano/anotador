@@ -56,8 +56,9 @@ const TOPE_PARTIDAS = 10_000;
 /** Se llama al pasar a la partida siguiente. Dice si toca el anuncio grande y devuelve el nuevo estado. */
 export function registrarPartida(f: Frecuencia, ahora: number): { mostrar: boolean; frecuencia: Frecuencia } {
   const partidas = Math.min(f.partidas + 1, TOPE_PARTIDAS);
-  // Si el reloj volvió para atrás (ultimo > ahora), pasado es negativo y no se muestra.
-  const pasoLaPausa = f.ultimo === null || ahora - f.ultimo >= PAUSA_GRANDE_MS;
+  // Si `ultimo` quedó en el futuro (el reloj estaba adelantado y se corrigió), no sirve como referencia:
+  // cuenta como pausa cumplida, así no queda bloqueado. El "cada 3 partidas" sigue limitando.
+  const pasoLaPausa = f.ultimo === null || f.ultimo > ahora || ahora - f.ultimo >= PAUSA_GRANDE_MS;
   if (partidas >= CADA_PARTIDAS && pasoLaPausa) {
     return { mostrar: true, frecuencia: { partidas: 0, ultimo: ahora } };
   }

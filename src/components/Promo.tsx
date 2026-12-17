@@ -17,15 +17,15 @@ export function PromoChica({ promo }: { promo: Promo }) {
       target="_blank"
       rel="noopener noreferrer"
       onClick={(e) => abrir(e, url)}
-      className="flex items-center gap-3 rounded-2xl bg-slate-50 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-slate-900 shadow-lg"
+      className="flex items-center gap-2 rounded-2xl bg-slate-50 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-slate-900 shadow-lg"
     >
-      <img src={promo.marca} alt="" width={48} height={48} className="h-12 w-12 shrink-0 object-contain" />
+      <img src={promo.marca} alt="" width={48} height={48} className="h-10 w-10 shrink-0 object-contain" />
       <span className="min-w-0 flex-1">
         <span className="block text-xs text-slate-500">Nuestras apps</span>
         <span className="block text-lg font-bold leading-tight text-[#1e3a5f]">{promo.nombre}</span>
         <span className="block text-sm leading-snug text-slate-600">{promo.textoChico}</span>
       </span>
-      <span className="shrink-0 rounded-full bg-[#1e3a5f] px-4 py-2 font-bold text-white">{promo.botonChico}</span>
+      <span className="shrink-0 whitespace-nowrap rounded-full bg-[#1e3a5f] px-3 py-2 text-sm font-bold text-white">{promo.botonChico}</span>
     </a>
   );
 }

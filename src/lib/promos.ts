@@ -31,8 +31,8 @@ export const PROMOS: readonly Promo[] = [
     nombre: 'Garpa Amigo',
     textoChico: 'Dividí gastos con amigos, sin cuentas raras',
     textoGrande: 'Dividí los gastos del viaje sin peleas',
-    botonChico: 'Probar',
-    botonGrande: 'Probala gratis',
+    botonChico: 'Dividí GRATIS',
+    botonGrande: 'Dividí GRATIS',
     // Cuando esté en Play: https://play.google.com/store/apps/details?id=com.garpaamigo.app&referrer=...
     url: 'https://garpa-amigo.netlify.app/',
     marca: '/promos/garpa-amigo-marca.webp',
@@ -55,6 +55,7 @@ export function elegirPromo(app: AppId, indice: number, catalogo: readonly Promo
 /** Link con UTM para saber desde qué app llegó la gente. */
 export function linkPromo(p: Promo, origen: AppId): string {
   const u = new URL(p.url);
+  if (u.protocol !== 'https:') throw new Error(`La promo de ${p.app} tiene que usar https`);
   u.searchParams.set('utm_source', origen);
   u.searchParams.set('utm_medium', 'promo');
   return u.toString();
