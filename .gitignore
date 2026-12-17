@@ -1,0 +1,33 @@
+# Secretos y firma: nunca al repo
+.env*
+*.jks
+*.keystore
+*.p12
+*.key
+key.properties
+google-services.json
+.claude/settings.local.json
+android/app/release/
+
+# Dependencias y builds
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Android (generado)
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+android/captures/
+*.apk
+*.aab
+
+# Varios
+.DS_Store
+Thumbs.db
+*.log
