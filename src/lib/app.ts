@@ -7,7 +7,8 @@ export function storageKey(name: string): string {
   return `anotador:v1:${name}`;
 }
 
-/** Mail de contacto para la política de privacidad. Lo define Flor (AN-06); mientras tanto, null. */
+/** Responsable y mail de contacto para /privacidad. Los define Flor (AN-06); BLOQUEAN publicar en Play. */
+export const DESARROLLADOR: string | null = null;
 export const CONTACTO: string | null = null;
 
 /** Fecha de la última actualización de /privacidad. Cambiala si cambia el texto. */

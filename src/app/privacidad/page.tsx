@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { APP_NAME, CONTACTO, PRIVACIDAD_ACTUALIZADA } from '@/lib/app';
+import { APP_NAME, CONTACTO, DESARROLLADOR, PRIVACIDAD_ACTUALIZADA } from '@/lib/app';
 
 export const metadata: Metadata = { title: 'Política de privacidad' };
 
@@ -12,6 +12,12 @@ export default function Privacidad() {
       <Link href="/" className="text-lg underline">← Inicio</Link>
       <h1 className="mt-4 text-3xl font-bold">Política de privacidad de {APP_NAME}</h1>
       <p className="mt-1 text-sm opacity-70">Última actualización: {PRIVACIDAD_ACTUALIZADA}</p>
+
+      <h2 className="mt-6 text-xl font-bold">Quién es responsable</h2>
+      <p className="mt-2">
+        {APP_NAME} es una app de {DESARROLLADOR ?? 'su desarrolladora, que figura en la ficha de Google Play'}.
+        {CONTACTO ? <> Contacto: <a className="underline" href={`mailto:${CONTACTO}`}>{CONTACTO}</a>.</> : null}
+      </p>
 
       <h2 className="mt-6 text-xl font-bold">Resumen</h2>
       <ul className="mt-2 list-disc space-y-1 pl-6">

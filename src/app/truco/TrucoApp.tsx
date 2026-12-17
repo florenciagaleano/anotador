@@ -112,10 +112,10 @@ function Columna({ s, e, set }: { s: TrucoState; e: Equipo; set: (s: TrucoState)
       <div className="flex flex-1 flex-col items-center gap-2">
         {s.limite === 30 ? (
           <>
-            <span className="text-xs uppercase tracking-wide opacity-60">Malas</span>
+            <span className="text-sm font-semibold uppercase tracking-wide opacity-80">Malas</span>
             <Palitos puntos={Math.min(p, 15)} />
             <hr className="w-16 border-white/40" />
-            <span className="text-xs uppercase tracking-wide opacity-60">Buenas</span>
+            <span className="text-sm font-semibold uppercase tracking-wide opacity-80">Buenas</span>
             <Palitos puntos={Math.max(0, p - 15)} />
           </>
         ) : (

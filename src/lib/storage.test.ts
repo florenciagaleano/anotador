@@ -40,6 +40,13 @@ describe('guardar y cargar', () => {
     m.datos.set('anotador:v1:generala', JSON.stringify({ jugadores: ['A'], planilla: [] }));
     expect(cargar('generala', esGenerala, m)).toBeNull();
   });
+  it('rechaza nombres demasiado largos o historial gigante', () => {
+    const m = memoria();
+    m.datos.set('anotador:v1:truco', JSON.stringify({ ...crearTruco({ limite: 15 }), nombres: ['x'.repeat(21), 'B'] }));
+    expect(cargar('truco', esTruco, m)).toBeNull();
+    m.datos.set('anotador:v1:truco', JSON.stringify({ ...crearTruco({ limite: 15 }), historial: Array(201).fill([0, 0]) }));
+    expect(cargar('truco', esTruco, m)).toBeNull();
+  });
   it('rechaza una planilla de generala con valores imposibles', () => {
     const m = memoria();
     const s = crearGenerala({ jugadores: ['A', 'B'] });

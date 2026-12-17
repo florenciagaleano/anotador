@@ -2,7 +2,11 @@
 // No sale nada del dispositivo. Si algo guardado está roto o es de otra versión, se descarta.
 import { storageKey } from './app';
 import { CATEGORIAS, MAX_JUGADORES, MIN_JUGADORES, opciones, type GeneralaState } from './generala';
-import type { TrucoState } from './truco';
+import { MAX_NOMBRE as MAX_NOMBRE_TRUCO, type TrucoState } from './truco';
+import { MAX_NOMBRE as MAX_NOMBRE_GENERALA } from './generala';
+
+const MAX_HISTORIAL = 200;
+const esNombre = (n: unknown, max: number) => typeof n === 'string' && n.length <= max;
 
 export interface Almacen {
   getItem(k: string): string | null;
@@ -54,9 +58,9 @@ export function esTruco(x: unknown): x is TrucoState {
   const limite = x.limite;
   if (limite !== 15 && limite !== 30) return false;
   return (
-    Array.isArray(x.nombres) && x.nombres.length === 2 && x.nombres.every((n) => typeof n === 'string') &&
+    Array.isArray(x.nombres) && x.nombres.length === 2 && x.nombres.every((n) => esNombre(n, MAX_NOMBRE_TRUCO)) &&
     esPar(x.puntos, limite) &&
-    Array.isArray(x.historial) && x.historial.every((h) => esPar(h, limite))
+    Array.isArray(x.historial) && x.historial.length <= MAX_HISTORIAL && x.historial.every((h) => esPar(h, limite))
   );
 }
 
@@ -64,9 +68,9 @@ export function esGenerala(x: unknown): x is GeneralaState {
   if (!esObj(x) || !esObj(x.config)) return false;
   const { jugadores, planilla, config, ganadorServida, historial } = x;
   if (!Array.isArray(jugadores) || jugadores.length < MIN_JUGADORES || jugadores.length > MAX_JUGADORES) return false;
-  if (!jugadores.every((j) => typeof j === 'string')) return false;
+  if (!jugadores.every((j) => esNombre(j, MAX_NOMBRE_GENERALA))) return false;
   if (typeof config.generalaServidaGana !== 'boolean' || typeof config.dobleRequiereGenerala !== 'boolean') return false;
-  if (!Array.isArray(historial)) return false;
+  if (!Array.isArray(historial) || historial.length > MAX_HISTORIAL) return false;
   const n = jugadores.length;
   const planillaOk = (p: unknown, g: unknown) =>
     (g === null || esEnteroEntre(g, 0, n - 1)) &&
