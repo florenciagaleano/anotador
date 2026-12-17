@@ -38,10 +38,17 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: npm ci
-      - name: SDK de Android
+      - name: SDK de Android (compileSdk 37, lo pide Capacitor 9)
         run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" > /dev/null
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null
+          # El nombre exacto del paquete puede variar (p. ej. android-37 o android-37.0): lo buscamos.
+          "$SDKM" --list 2>/dev/null > "$RUNNER_TEMP/sdk.txt" || true
+          PLAT=$(grep -oE 'platforms;android-37[^ |]*' "$RUNNER_TEMP/sdk.txt" | sort -u | head -1)
+          echo "Plataformas 36+ disponibles:"; grep -oE 'platforms;android-3[6-9][^ |]*' "$RUNNER_TEMP/sdk.txt" | sort -u
+          if [ -z "$PLAT" ]; then echo "No encontré la plataforma 37 en sdkmanager"; exit 1; fi
+          echo "Instalando $PLAT"
+          "$SDKM" "$PLAT"
 
       # 1) APK de prueba: web e IDs de AdMob de PRUEBA, sin importar los secrets.
       - name: Build web (anuncios de prueba)
