@@ -2,6 +2,8 @@
 import { useState } from 'react';
 import { Encabezado } from '@/components/Encabezado';
 import { usePartida } from '@/components/usePartida';
+import { Banner } from '@/components/Banner';
+import { alTerminarPartida } from '@/lib/anuncios';
 import { esGenerala } from '@/lib/storage';
 import {
   CATEGORIAS,
@@ -79,6 +81,7 @@ function Nueva({ onEmpezar }: { onEmpezar: (s: GeneralaState) => void }) {
           Empezar
         </button>
       </form>
+      <Banner />
     </main>
   );
 }
@@ -87,7 +90,10 @@ function Planilla({ s, set }: { s: GeneralaState; set: (s: GeneralaState | null)
   const [celda, setCelda] = useState<{ j: number; c: Categoria } | null>(null);
   const r = resultado(s);
   const nueva = () => {
-    if (r.terminada || confirm('¿Terminar esta partida y empezar otra?')) set(null);
+    if (r.terminada) {
+      void alTerminarPartida();
+      set(null);
+    } else if (confirm('¿Terminar esta partida y empezar otra?')) set(null);
   };
   return (
     <main className="mx-auto flex min-h-dvh max-w-2xl flex-col">
@@ -160,7 +166,11 @@ function Planilla({ s, set }: { s: GeneralaState; set: (s: GeneralaState | null)
           <p className="text-lg">{r.porServida ? '¡Generala servida!' : r.ganadores.length > 1 ? '¡Empate!' : '¡Ganó!'}</p>
           <p className="my-1 text-3xl font-bold">{r.ganadores.map((g) => s.jugadores[g]).join(' y ')}</p>
           <div className="mt-4 flex flex-col gap-2">
-            <button onClick={() => set(crearGenerala({ jugadores: s.jugadores, config: s.config }))} className="rounded-2xl bg-slate-900 py-4 text-xl font-bold text-sky-300">
+            <button
+              onClick={() => {
+                void alTerminarPartida();
+                set(crearGenerala({ jugadores: s.jugadores, config: s.config }));
+              }} className="rounded-2xl bg-slate-900 py-4 text-xl font-bold text-sky-300">
               Otra partida
             </button>
             <button onClick={() => set(deshacer(s))} className="py-2 text-lg underline">Me equivoqué, deshacer</button>

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { APP_NAME } from '@/lib/app';
+import { Banner, OpcionesPrivacidad } from '@/components/Banner';
 
 export default function Home() {
   return (
@@ -22,6 +23,10 @@ export default function Home() {
         Tus partidas quedan guardadas solo en este teléfono.{' '}
         <Link href="/privacidad/" className="underline">Privacidad</Link>
       </p>
+      <p className="text-center text-sm opacity-70">
+        <OpcionesPrivacidad />
+      </p>
+      <Banner />
     </main>
   );
 }

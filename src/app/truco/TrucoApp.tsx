@@ -2,6 +2,8 @@
 import { useState } from 'react';
 import { Encabezado } from '@/components/Encabezado';
 import { Palitos } from '@/components/Palitos';
+import { Banner } from '@/components/Banner';
+import { alTerminarPartida } from '@/lib/anuncios';
 import { usePartida } from '@/components/usePartida';
 import { esTruco } from '@/lib/storage';
 import { crearTruco, deshacer, estado, ganador, restar, sumar, type Equipo, type Limite, type TrucoState } from '@/lib/truco';
@@ -56,6 +58,7 @@ function Nueva({ onEmpezar }: { onEmpezar: (s: TrucoState) => void }) {
           Empezar
         </button>
       </form>
+      <Banner />
     </main>
   );
 }
@@ -63,7 +66,10 @@ function Nueva({ onEmpezar }: { onEmpezar: (s: TrucoState) => void }) {
 function Tablero({ s, set }: { s: TrucoState; set: (s: TrucoState | null) => void }) {
   const g = ganador(s);
   const nueva = () => {
-    if (g !== null || confirm('¿Terminar esta partida y empezar otra?')) set(null);
+    if (g !== null) {
+      void alTerminarPartida();
+      set(null);
+    } else if (confirm('¿Terminar esta partida y empezar otra?')) set(null);
   };
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col">
@@ -87,7 +93,11 @@ function Tablero({ s, set }: { s: TrucoState; set: (s: TrucoState | null) => voi
             <p className="my-2 text-4xl font-bold">{s.nombres[g]}</p>
             <p className="text-xl">{s.puntos[0]} a {s.puntos[1]}</p>
             <div className="mt-6 flex flex-col gap-3">
-              <button onClick={() => set(crearTruco({ limite: s.limite, nombres: s.nombres }))} className="rounded-2xl bg-slate-900 py-4 text-xl font-bold text-amber-300">
+              <button
+                onClick={() => {
+                  void alTerminarPartida();
+                  set(crearTruco({ limite: s.limite, nombres: s.nombres }));
+                }} className="rounded-2xl bg-slate-900 py-4 text-xl font-bold text-amber-300">
                 Revancha
               </button>
               <button onClick={() => set(deshacer(s))} className="rounded-2xl py-3 text-lg underline">

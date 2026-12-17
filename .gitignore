@@ -8,6 +8,8 @@ key.properties
 google-services.json
 .claude/settings.local.json
 android/app/release/
+# Proyecto Android: lo genera el workflow (ver CLAUDE.md)
+android/
 
 # Dependencias y builds
 node_modules/

@@ -23,3 +23,7 @@ Brain, pendientes y decisiones viven en el repo hermano `../taller` (`brain/anot
 - **Nunca IDs reales de AdMob en el repo.** Solo los IDs de prueba oficiales de Google. Los reales se inyectan al compilar (ver `taller/brain/anotador/publicar.md`).
 - Nunca keystores, `key.properties`, `.env*` ni `google-services.json` en el repo (están en `.gitignore`).
 - `.claude/` se edita en `taller` y se copia con `npm run sync -- ../anotador`.
+
+## Android
+- `android/` no está en el repo: lo genera el workflow `Android` (`npx cap add android` + `scripts/android-config.ts`) y sube el APK debug y el .aab como artifact.
+- Capacitor 9 pide Node 24, JDK 21 y SDK 37 para compilar local (ver AN-08 en taller).
