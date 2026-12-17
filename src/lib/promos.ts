@@ -20,8 +20,8 @@ export interface Promo {
   url: string;
   /** Símbolo con fondo transparente (servido desde public/). */
   marca: string;
-  /** Fondo del anuncio grande, ya difuminado (servido desde public/). */
-  foto: string;
+  /** Fondo del anuncio grande, ya difuminado (servido desde public/). null: fondo de color. */
+  foto: string | null;
 }
 
 /** Solo apps que ya se pueden instalar o abrir. Anotador y Fútbol 5 esperan ícono y foto (AN-02, F5-04). */
@@ -36,7 +36,8 @@ export const PROMOS: readonly Promo[] = [
     // Cuando esté en Play: https://play.google.com/store/apps/details?id=com.garpaamigo.app&referrer=...
     url: 'https://garpa-amigo.netlify.app/',
     marca: '/promos/garpa-amigo-marca.webp',
-    foto: '/promos/garpa-amigo-foto.webp',
+    // La foto (taller/brain/promos/garpa-amigo-foto.webp) entra cuando Flor cierre GA-15 (permiso de las amigas).
+    foto: null,
   },
 ];
 

@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { abrirLink, cerrarPromoGrande, promoGrandeActual, suscribirAnuncios } from '@/lib/anuncios';
 import { APP_ACTUAL, linkPromo, type Promo } from '@/lib/promos';
 
@@ -34,12 +34,19 @@ export function PromoChica({ promo }: { promo: Promo }) {
 export function PromoGrande() {
   const promo = useSyncExternalStore(suscribirAnuncios, promoGrandeActual, () => null);
   const cerrar = useRef<HTMLButtonElement>(null);
+  // Aparece justo después de tocar "Revancha": el botón del anuncio no responde el primer medio segundo (doble toque).
+  const [armado, setArmado] = useState(false);
   useEffect(() => {
+    setArmado(false);
     if (!promo) return;
+    const t = setTimeout(() => setArmado(true), 500);
     cerrar.current?.focus();
     const tecla = (e: KeyboardEvent) => e.key === 'Escape' && cerrarPromoGrande();
     window.addEventListener('keydown', tecla);
-    return () => window.removeEventListener('keydown', tecla);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener('keydown', tecla);
+    };
   }, [promo]);
   if (!promo) return null;
   const url = linkPromo(promo, APP_ACTUAL);
@@ -58,8 +65,8 @@ export function PromoGrande() {
         ✕ Cerrar
       </button>
       <div
-        className="relative w-full max-w-md overflow-hidden rounded-3xl bg-slate-800 bg-cover bg-center px-6 py-8 text-center text-white shadow-2xl"
-        style={{ backgroundImage: `url(${promo.foto})` }}
+        className="relative w-full max-w-md overflow-hidden rounded-3xl bg-gradient-to-br from-[#1e3a5f] to-slate-900 bg-cover bg-center px-6 py-8 text-center text-white shadow-2xl"
+        style={promo.foto ? { backgroundImage: `url(${promo.foto})` } : undefined}
       >
         <span className="absolute left-4 top-4 rounded-full bg-black/80 px-3 py-1 text-sm">Nuestras apps</span>
         <div className="mx-auto mt-6 flex h-28 w-28 items-center justify-center rounded-full bg-white/95">
@@ -72,6 +79,10 @@ export function PromoGrande() {
           target="_blank"
           rel="noopener noreferrer"
           onClick={(e) => {
+            if (!armado) {
+              e.preventDefault();
+              return;
+            }
             abrir(e, url);
             cerrarPromoGrande();
           }}

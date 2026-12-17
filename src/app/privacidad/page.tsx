@@ -37,7 +37,7 @@ export default function Privacidad() {
       <p className="mt-2">
         A veces la app muestra anuncios de otras apps nuestras (marcados &quot;Nuestras apps&quot;). No recolectan ningún dato: son una imagen
         y un link. Si tocás uno, se abre en el navegador una página de esa app, con una marca en el link (utm_source=anotador) que solo dice
-        que llegaste desde el Anotador.
+        que llegaste desde el Anotador. Esa página tiene su propia política de privacidad.
       </p>
 
       <h2 className="mt-6 text-xl font-bold">Anuncios (Google AdMob)</h2>

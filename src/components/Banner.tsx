@@ -20,7 +20,7 @@ export function Banner() {
   const fuente = useSyncExternalStore(suscribirAnuncios, fuenteDelBanner, () => 'propio' as const);
   const promo = elegirPromo(APP_ACTUAL, 0);
   if (fuente === 'propio') return promo ? <PromoChica promo={promo} /> : null;
-  // Reserva el lugar del banner de AdMob (que se dibuja encima del WebView, abajo de todo).
+  // 'admob' o 'pendiente': reserva el lugar del banner de AdMob (que se dibuja encima del WebView, abajo de todo).
   return <div aria-hidden="true" style={{ height: 'var(--alto-banner, 0px)' }} />;
 }
 

@@ -14,7 +14,7 @@ describe('catálogo', () => {
     for (const p of PROMOS) {
       expect(new URL(p.url).protocol).toBe('https:');
       expect(p.marca.startsWith('/promos/')).toBe(true);
-      expect(p.foto.startsWith('/promos/')).toBe(true);
+      if (p.foto !== null) expect(p.foto.startsWith('/promos/')).toBe(true);
     }
   });
 });

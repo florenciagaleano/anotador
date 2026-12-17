@@ -1,7 +1,8 @@
 name: Android
 
 # Genera el proyecto Android con Capacitor y compila:
-# - app-debug.apk: para instalar y probar en un teléfono. SIEMPRE con anuncios de PRUEBA.
+# - app-debug.apk: para instalar y probar en un teléfono. SIEMPRE sin IDs reales: muestra solo anuncios
+#   propios ("Nuestras apps"); no carga AdMob.
 # - app-release.aab: para Google Play. Usa los IDs reales de AdMob solo si están los secrets y
 #   NO es un PR (push a main o corrida manual). Se firma solo si están los secrets de firma.
 # IDs reales y firma: solo como secrets del repo, nunca en el código. Ver taller/brain/anotador/publicar.md.
@@ -50,10 +51,10 @@ jobs:
           echo "Instalando $PLAT"
           "$SDKM" "$PLAT"
 
-      # 1) APK de prueba: web e IDs de AdMob de PRUEBA, sin importar los secrets.
-      - name: Build web (anuncios de prueba)
+      # 1) APK de prueba: sin IDs reales de AdMob (solo anuncios propios), sin importar los secrets.
+      - name: Build web (sin IDs reales)
         run: npm run build
-      - name: Proyecto Android (anuncios de prueba)
+      - name: Proyecto Android (sin IDs reales)
         run: |
           npx cap add android
           node scripts/android-config.ts

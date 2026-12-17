@@ -20,7 +20,12 @@ let intersticialListo = false;
 let opcionesPrivacidad = false;
 /** Si la pantalla con banner sigue abierta. Evita que un banner pendiente aparezca sobre el tablero. */
 let bannerPedido = false;
-let fuenteBanner: Fuente = 'propio';
+/**
+ * 'pendiente' = con IDs reales, esperando a AdMob: el lugar queda reservado y VACÍO. Así el banner de AdMob nunca
+ * aparece de golpe donde había un anuncio propio que se podía tocar (clics accidentales).
+ */
+export type EstadoBanner = Fuente | 'pendiente';
+let fuenteBanner: EstadoBanner = 'propio';
 let promoGrande: Promo | null = null;
 let vecesGrande = 0;
 const avisos = new Set<() => void>();
@@ -39,7 +44,7 @@ function nativo(): boolean {
   return typeof window !== 'undefined' && Capacitor.isNativePlatform();
 }
 
-function setFuenteBanner(f: Fuente) {
+function setFuenteBanner(f: EstadoBanner) {
   if (fuenteBanner === f) return;
   fuenteBanner = f;
   if (f === 'propio') document.documentElement.style.setProperty('--alto-banner', '0px');
@@ -90,15 +95,17 @@ export function iniciarAnuncios(): Promise<AdMobModulo | null> {
   return modulo;
 }
 
-/** Qué se ve en el lugar del banner: el de AdMob (dibujado encima del WebView) o el propio. */
-export function fuenteDelBanner(): Fuente {
+/** Qué se ve en el lugar del banner: el de AdMob (dibujado encima del WebView), el propio o nada todavía. */
+export function fuenteDelBanner(): EstadoBanner {
   return fuenteBanner;
 }
 
 export async function mostrarBanner(): Promise<void> {
   bannerPedido = true;
+  if (nativo() && !ids.prueba) setFuenteBanner('pendiente');
   const m = await iniciarAnuncios();
-  if (!m || !bannerPedido) {
+  if (!bannerPedido) return;
+  if (!m) {
     setFuenteBanner('propio');
     return;
   }
@@ -125,6 +132,8 @@ export async function ocultarBanner(): Promise<void> {
   } catch {
     // nada
   }
+  // Si mientras tanto la persona volvió al inicio, no pisamos el estado del banner nuevo.
+  if (bannerPedido) return;
   fuenteBanner = 'propio';
   document.documentElement.style.setProperty('--alto-banner', '0px');
 }
@@ -190,9 +199,11 @@ export function hayOpcionesPrivacidad(): boolean {
 }
 
 export async function abrirOpcionesPrivacidad(): Promise<void> {
-  const m = await iniciarAnuncios();
+  if (!nativo() || ids.prueba) return;
   try {
-    await m?.AdMob.showPrivacyOptionsForm();
+    // Aunque no se puedan pedir anuncios (canRequestAds false), el formulario tiene que abrir.
+    const m = (await iniciarAnuncios()) ?? (await import('@capacitor-community/admob'));
+    await m.AdMob.showPrivacyOptionsForm();
   } catch {
     // nada
   }
