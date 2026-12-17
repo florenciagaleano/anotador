@@ -58,6 +58,17 @@ jobs:
         run: mkdir -p salida && cp android/app/build/outputs/apk/debug/app-debug.apk salida/
 
       # 2) .aab: IDs reales solo fuera de PRs y si existen los secrets (si no, quedan los de prueba).
+      - name: Secrets de AdMob completos o ninguno
+        if: ${{ env.ES_RELEASE == 'true' }}
+        env:
+          A: ${{ secrets.ADMOB_APP_ID != '' }}
+          B: ${{ secrets.ADMOB_BANNER_ID != '' }}
+          I: ${{ secrets.ADMOB_INTERSTITIAL_ID != '' }}
+        run: |
+          if [ "$A$B$I" != "truetruetrue" ] && [ "$A$B$I" != "falsefalsefalse" ]; then
+            echo "Faltan secrets de AdMob: cargá los tres (ADMOB_APP_ID, ADMOB_BANNER_ID, ADMOB_INTERSTITIAL_ID) o ninguno."
+            exit 1
+          fi
       - name: Build web para el .aab
         if: ${{ env.ES_RELEASE == 'true' }}
         run: npm run build
