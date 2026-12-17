@@ -25,7 +25,13 @@ let bannerPedido = false;
  * aparece de golpe donde había un anuncio propio que se podía tocar (clics accidentales).
  */
 export type EstadoBanner = Fuente | 'pendiente';
-let fuenteBanner: EstadoBanner = 'propio';
+/** Estado al abrir el inicio: con IDs reales arranca vacío (también en el HTML estático), sin IDs reales, el propio. */
+export function estadoBannerInicial(): EstadoBanner {
+  return ids.prueba ? 'propio' : 'pendiente';
+}
+let fuenteBanner: EstadoBanner = estadoBannerInicial();
+/** Si AdMob no responde en este tiempo, el lugar pasa al anuncio propio. */
+const ESPERA_BANNER_MS = 10_000;
 let promoGrande: Promo | null = null;
 let vecesGrande = 0;
 const avisos = new Set<() => void>();
@@ -79,7 +85,10 @@ export function iniciarAnuncios(): Promise<AdMobModulo | null> {
         document.documentElement.style.setProperty('--alto-banner', `${Math.ceil(t.height)}px`);
       });
       await AdMob.addListener(BannerAdPluginEvents.Loaded, () => {
-        if (bannerPedido) setFuenteBanner(elegirFuente({ idsReales: true, admobListo: true }));
+        if (!bannerPedido) return;
+        if (fuenteBanner === 'pendiente') setFuenteBanner(elegirFuente({ idsReales: true, admobListo: true }));
+        // Llegó tarde y ya se ve el propio: no lo dibujamos encima.
+        else if (fuenteBanner === 'propio') void AdMob.removeBanner().catch(() => undefined);
       });
       await AdMob.addListener(BannerAdPluginEvents.FailedToLoad, () => {
         setFuenteBanner(elegirFuente({ idsReales: true, admobListo: false }));
@@ -117,7 +126,16 @@ export async function mostrarBanner(): Promise<void> {
       position: m.BannerAdPosition.BOTTOM_CENTER,
     });
     // Si mientras cargaba la persona ya se fue del inicio, lo sacamos.
-    if (!bannerPedido) await m.AdMob.removeBanner();
+    if (!bannerPedido) {
+      await m.AdMob.removeBanner();
+      return;
+    }
+    setTimeout(() => {
+      if (bannerPedido && fuenteBanner === 'pendiente') {
+        setFuenteBanner('propio');
+        void m.AdMob.removeBanner().catch(() => undefined);
+      }
+    }, ESPERA_BANNER_MS);
   } catch {
     setFuenteBanner('propio');
   }
@@ -134,7 +152,7 @@ export async function ocultarBanner(): Promise<void> {
   }
   // Si mientras tanto la persona volvió al inicio, no pisamos el estado del banner nuevo.
   if (bannerPedido) return;
-  fuenteBanner = 'propio';
+  fuenteBanner = estadoBannerInicial();
   document.documentElement.style.setProperty('--alto-banner', '0px');
 }
 

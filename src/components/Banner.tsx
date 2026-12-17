@@ -2,6 +2,7 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import {
   abrirOpcionesPrivacidad,
+  estadoBannerInicial,
   fuenteDelBanner,
   hayOpcionesPrivacidad,
   mostrarBanner,
@@ -17,7 +18,7 @@ export function Banner() {
     void mostrarBanner();
     return () => void ocultarBanner();
   }, []);
-  const fuente = useSyncExternalStore(suscribirAnuncios, fuenteDelBanner, () => 'propio' as const);
+  const fuente = useSyncExternalStore(suscribirAnuncios, fuenteDelBanner, estadoBannerInicial);
   const promo = elegirPromo(APP_ACTUAL, 0);
   if (fuente === 'propio') return promo ? <PromoChica promo={promo} /> : null;
   // 'admob' o 'pendiente': reserva el lugar del banner de AdMob (que se dibuja encima del WebView, abajo de todo).

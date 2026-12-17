@@ -65,7 +65,7 @@ jobs:
       - name: Guardar APK de prueba
         run: mkdir -p salida && cp android/app/build/outputs/apk/debug/app-debug.apk salida/
 
-      # 2) .aab: IDs reales solo fuera de PRs y si existen los secrets (si no, quedan los de prueba).
+      # 2) .aab: IDs reales solo fuera de PRs y si existen los secrets (si no, solo anuncios propios y sin AdMob).
       - name: Secrets de AdMob completos o ninguno
         if: ${{ env.ES_RELEASE == 'true' }}
         env:
