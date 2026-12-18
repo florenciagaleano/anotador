@@ -59,6 +59,9 @@ jobs:
           npx cap add android
           # Ícono (AN-02): sale de assets/ (icon-only, icon-foreground, icon-background).
           npx capacitor-assets generate --android --assetPath assets
+          # capacitor-assets no falla si algo sale mal: verificamos que el ícono adaptativo sea el nuestro.
+          grep -q '16.7%' android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          test -f android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_background.png
           node scripts/android-config.ts
           npx cap sync android
       - name: Compilar APK de prueba
