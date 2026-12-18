@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PROMOS, type Promo, elegirPromo, linkPromo, promosPara } from './promos';
+import { PROMOS, type Promo, elegirPromo, fondoPromo, linkPromo, promosPara } from './promos';
 
 const otra: Promo = { ...PROMOS[0], app: 'futbol5', nombre: 'Fútbol 5' };
 const propia: Promo = { ...PROMOS[0], app: 'anotador', nombre: 'Anotador' };
@@ -153,5 +153,18 @@ describe('linkPromo: solo https', () => {
   it('rechaza links que no son https', () => {
     expect(() => linkPromo({ ...PROMOS[0], url: 'http://garpa-amigo.netlify.app/' }, 'anotador')).toThrow();
     expect(() => linkPromo({ ...PROMOS[0], url: 'javascript:alert(1)' }, 'anotador')).toThrow();
+  });
+});
+
+describe('fondoPromo', () => {
+  it('sin foto (GA-15 pendiente) no hay imagen: queda el oscuro liso', () => {
+    expect(fondoPromo({ ...PROMOS[0], foto: null }, 0.55)).toBeUndefined();
+  });
+  it('con foto, la oscurece con una capa negra acotada entre 0 y 1', () => {
+    const p = { ...PROMOS[0], foto: '/promos/x.webp' };
+    expect(fondoPromo(p, 0.55)).toBe('linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url(/promos/x.webp)');
+    expect(fondoPromo(p, 5)).toContain('rgba(0,0,0,1)');
+    expect(fondoPromo(p, -1)).toContain('rgba(0,0,0,0)');
+    expect(fondoPromo(p, Number.NaN)).toContain('rgba(0,0,0,0)');
   });
 });

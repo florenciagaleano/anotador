@@ -63,3 +63,13 @@ export function linkPromo(p: Promo, origen: AppId): string {
   u.searchParams.set('utm_medium', 'promo');
   return u.toString();
 }
+
+/**
+ * Fondo (CSS background-image) de los dos tamaños: la foto de la app, ya difuminada, con una capa negra
+ * de opacidad `oscurecer` (0 a 1). Sin foto, undefined: el componente pone un oscuro liso.
+ */
+export function fondoPromo(p: Promo, oscurecer: number): string | undefined {
+  if (!p.foto) return undefined;
+  const o = Number.isFinite(oscurecer) ? Math.min(1, Math.max(0, oscurecer)) : 0;
+  return `linear-gradient(rgba(0,0,0,${o}), rgba(0,0,0,${o})), url(${p.foto})`;
+}
