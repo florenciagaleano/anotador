@@ -22,7 +22,7 @@ export interface Promo {
   url: string;
   /** Símbolo con fondo transparente (servido desde public/). */
   marca: string;
-  /** Fondo del anuncio grande, ya difuminado (servido desde public/). null: fondo de color. */
+  /** Fondo de los dos tamaños, ya difuminado (servido desde public/promos/). null: oscuro liso. */
   foto: string | null;
 }
 
@@ -68,8 +68,11 @@ export function linkPromo(p: Promo, origen: AppId): string {
  * Fondo (CSS background-image) de los dos tamaños: la foto de la app, ya difuminada, con una capa negra
  * de opacidad `oscurecer` (0 a 1). Sin foto, undefined: el componente pone un oscuro liso.
  */
+const FOTO_VALIDA = /^\/promos\/[a-z0-9-]+\.webp$/;
+
 export function fondoPromo(p: Promo, oscurecer: number): string | undefined {
-  if (!p.foto) return undefined;
+  // Solo archivos propios en /promos/: nada de URLs externas ni caracteres que armen CSS.
+  if (!p.foto || !FOTO_VALIDA.test(p.foto)) return undefined;
   const o = Number.isFinite(oscurecer) ? Math.min(1, Math.max(0, oscurecer)) : 0;
   return `linear-gradient(rgba(0,0,0,${o}), rgba(0,0,0,${o})), url(${p.foto})`;
 }

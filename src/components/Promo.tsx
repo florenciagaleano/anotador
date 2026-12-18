@@ -76,7 +76,7 @@ export function PromoGrande() {
       </button>
       <div
         className="relative w-full max-w-md overflow-hidden rounded-3xl bg-slate-900 bg-cover bg-center px-6 py-8 text-center text-white shadow-2xl"
-        style={{ backgroundImage: fondoPromo(promo, 0) }}
+        style={{ backgroundImage: fondoPromo(promo, 0.35) }}
       >
         <span className="absolute left-4 top-4 rounded-full bg-black/80 px-3 py-1 text-sm">Nuestras apps</span>
         {/* Ícono sin fondo ni círculo (diseño final). */}

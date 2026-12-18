@@ -168,3 +168,23 @@ describe('fondoPromo', () => {
     expect(fondoPromo(p, Number.NaN)).toContain('rgba(0,0,0,0)');
   });
 });
+
+describe('fondoPromo: solo fotos propias', () => {
+  it('rechaza rutas raras, externas o que arman CSS', () => {
+    const malas = [
+      '/x.webp), url(https://otro-sitio/pixel)',
+      '/promos/a.webp")',
+      '/promos/a.webp;color:red',
+      'https://otro-sitio/foto.webp',
+      'javascript:alert(1)',
+      '/promos/../secreto.webp',
+      '/promos/Foto.webp',
+      '/promos/a.png',
+      '',
+    ];
+    for (const foto of malas) expect(fondoPromo({ ...PROMOS[0], foto }, 0.5)).toBeUndefined();
+  });
+  it('acepta una foto propia en /promos/', () => {
+    expect(fondoPromo({ ...PROMOS[0], foto: '/promos/garpa-amigo-foto.webp' }, 0.5)).toContain('url(/promos/garpa-amigo-foto.webp)');
+  });
+});
