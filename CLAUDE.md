@@ -27,4 +27,5 @@ Brain, pendientes y decisiones viven en el repo hermano `../taller` (`brain/anot
 
 ## Android
 - `android/` no está en el repo: lo genera el workflow `Android` (`npx cap add android` + `scripts/android-config.ts`) y sube el APK debug y el .aab como artifact.
+- Ícono: `assets/` (ver `assets/README.md`), lo aplica `capacitor-assets` en el workflow.
 - Capacitor 9 pide Node 24, JDK 21 y SDK 37 para compilar local (ver AN-08 en taller).

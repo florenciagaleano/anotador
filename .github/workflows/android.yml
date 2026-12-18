@@ -57,6 +57,8 @@ jobs:
       - name: Proyecto Android (sin IDs reales)
         run: |
           npx cap add android
+          # Ícono (AN-02): sale de assets/ (icon-only, icon-foreground, icon-background).
+          npx capacitor-assets generate --android --assetPath assets
           node scripts/android-config.ts
           npx cap sync android
       - name: Compilar APK de prueba
