@@ -6,7 +6,7 @@ export default function Home() {
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-6 p-6 pt-[max(2rem,env(safe-area-inset-top))]">
       <header className="text-center">
-        <h1 className="text-4xl font-bold">{APP_NAME}</h1>
+        <h1 className="text-3xl font-bold leading-tight">{APP_NAME}</h1>
         <p className="mt-1 text-lg opacity-80">Los puntos de la mesa, sin papel ni birome.</p>
       </header>
       <nav className="flex flex-col gap-4">

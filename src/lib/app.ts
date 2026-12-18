@@ -1,5 +1,5 @@
-// Nombre de trabajo. El nombre comercial se decide en AN-01 (taller/brain/pendientes/anotador.md).
-export const APP_NAME = 'Anotador';
+// Nombre completo (AN-01): título de Play, encabezado y privacidad. Bajo el ícono va "Anotador" (capacitor.config.ts).
+export const APP_NAME = 'Anotador de Truco y Generala';
 
 /** Clave con versión para todo lo que se guarda en el teléfono. */
 export function storageKey(name: string): string {

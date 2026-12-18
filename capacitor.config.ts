@@ -1,8 +1,9 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
-// appId PROVISORIO: el definitivo lo confirma Flor en AN-01 y después no se puede cambiar nunca.
+// AN-01 (Flor, 17/12). El appId NO se puede cambiar nunca después de publicar en Play.
+// appName es el nombre corto que aparece bajo el ícono; el completo está en src/lib/app.ts.
 const config: CapacitorConfig = {
-  appId: 'ar.taller.anotador',
+  appId: 'ar.anotador.app',
   appName: 'Anotador',
   webDir: 'out',
   android: {

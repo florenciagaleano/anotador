@@ -1,6 +1,6 @@
 # Anotador
 
-Anotador de Truco y Generala para Android. Nombre comercial e ID de Android: AN-01 (en `taller`).
+Anotador de Truco y Generala para Android. ID `ar.anotador.app` (no se cambia nunca), nombre bajo el ícono "Anotador" (AN-01, en `taller`).
 Brain, pendientes y decisiones viven en el repo hermano `../taller` (`brain/anotador/`, `brain/pendientes/anotador.md`).
 
 ## Stack (taller/brain/decisiones/0003)

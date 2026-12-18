@@ -5,7 +5,7 @@ import { PromoGrande } from '@/components/Promo';
 
 export const metadata: Metadata = {
   title: APP_NAME,
-  description: 'Anotador de Truco y Generala para la mesa.',
+  description: 'Los puntos del Truco y la Generala, sin papel ni birome.',
 };
 
 export const viewport: Viewport = {
