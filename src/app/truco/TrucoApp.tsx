@@ -22,7 +22,7 @@ function Nueva({ onEmpezar }: { onEmpezar: (s: TrucoState) => void }) {
     <main className="mx-auto flex min-h-dvh max-w-md flex-col">
       <Encabezado titulo="Truco" />
       <form
-        className="flex flex-1 flex-col gap-6 p-4"
+        className="flex flex-1 flex-col gap-6 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
         onSubmit={(e) => {
           e.preventDefault();
           onEmpezar(crearTruco({ limite, nombres: [n0, n1] }));
@@ -133,7 +133,7 @@ function Columna({ s, e, set }: { s: TrucoState; e: Equipo; set: (s: TrucoState)
       <button onClick={() => set(sumar(s, e))} className="w-full rounded-2xl bg-amber-300 py-6 text-4xl font-bold text-slate-900 active:scale-95" aria-label={`Sumar un punto a ${s.nombres[e]}`}>
         +1
       </button>
-      <div className="grid w-full grid-cols-2 gap-2 pb-[env(safe-area-inset-bottom)]">
+      <div className="grid w-full grid-cols-2 gap-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
         <button onClick={() => set(restar(s, e))} className="rounded-xl bg-white/10 py-3 text-xl active:bg-white/20" aria-label={`Restar un punto a ${s.nombres[e]}`}>
           −1
         </button>
