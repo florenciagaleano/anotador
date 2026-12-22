@@ -15,6 +15,7 @@
 </p>
 
 <p align="center">
+  <a href="https://anotador-truco-generala.netlify.app"><b>🌐 Probar en la web</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/florenciagaleano/anotador/releases/latest"><b>📲 Descargar el APK para Android</b></a><br>
   <sub>Próximamente en Google Play</sub>
 </p>
@@ -52,11 +53,11 @@ Es una versión de prueba. Cuando la app esté en Google Play, puede que tengas 
 
 - **Reglas separadas de la interfaz.** [`truco.ts`](src/lib/truco.ts) y [`generala.ts`](src/lib/generala.ts) son funciones puras, sin React ni almacenamiento. Cada jugada devuelve un estado nuevo y guarda el anterior, y con eso funciona "deshacer".
 - **Sin backend.** Las partidas se guardan en el dispositivo. Al abrir la app, [`storage.ts`](src/lib/storage.ts) valida lo guardado y lo descarta si está roto.
-- **Una web empaquetada como app.** Next.js genera archivos estáticos y Capacitor los lleva a Android.
+- **Una web empaquetada como app.** Next.js genera archivos estáticos: Netlify los publica como [web](https://anotador-truco-generala.netlify.app) y Capacitor los lleva a Android.
 - **Compilación automática.** GitHub Actions corre tipos, tests, auditoría de dependencias y build. Otro workflow genera el APK de prueba y el `.aab` para Google Play.
 - **Secretos fuera del código.** Las claves de firma y los IDs reales de anuncios se cargan como secrets de GitHub y no se usan en los pull requests.
 
-**Stack:** Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Capacitor 9 · Vitest · GitHub Actions
+**Stack:** Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Capacitor 9 · Vitest · GitHub Actions · Netlify
 
 ## Correr en local
 
