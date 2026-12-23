@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { ConfirmarNueva } from '@/components/Confirmar';
 import { Encabezado } from '@/components/Encabezado';
 import { Palitos } from '@/components/Palitos';
 import { useDialogo, useTeclado } from '@/components/pantalla';
@@ -67,8 +68,9 @@ function Nueva({ onEmpezar }: { onEmpezar: (s: TrucoState) => void }) {
 
 function Tablero({ s, set }: { s: TrucoState; set: (s: TrucoState | null) => void }) {
   const g = ganador(s);
+  const [confirmando, setConfirmando] = useState(false);
   useTeclado((e) => {
-    if (promoGrandeActual()) return;
+    if (confirmando || promoGrandeActual()) return;
     if (esDeshacer(e)) {
       e.preventDefault();
       set(deshacer(s));
@@ -83,7 +85,7 @@ function Tablero({ s, set }: { s: TrucoState; set: (s: TrucoState | null) => voi
     if (g !== null) {
       void alTerminarPartida();
       set(null);
-    } else if (confirm('¿Terminar esta partida y empezar otra?')) set(null);
+    } else setConfirmando(true);
   };
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col ancho:max-w-none">
@@ -101,6 +103,7 @@ function Tablero({ s, set }: { s: TrucoState; set: (s: TrucoState | null) => voi
         ))}
       </div>
       <p className="hidden pb-4 pt-2 text-center opacity-70 mouse:ancho:block">← y → suman 1 · con Shift suman 3 · Ctrl+Z deshace</p>
+      {confirmando && <ConfirmarNueva onSi={() => set(null)} onNo={() => setConfirmando(false)} />}
       {g !== null && <Fin s={s} g={g} set={set} />}
     </main>
   );

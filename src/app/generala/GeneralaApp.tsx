@@ -1,5 +1,6 @@
 'use client';
 import { useRef, useState } from 'react';
+import { ConfirmarNueva } from '@/components/Confirmar';
 import { Encabezado } from '@/components/Encabezado';
 import { useCompu, useDialogo, useTeclado } from '@/components/pantalla';
 import { usePartida } from '@/components/usePartida';
@@ -97,6 +98,7 @@ function Nueva({ onEmpezar }: { onEmpezar: (s: GeneralaState) => void }) {
 function Planilla({ s, set }: { s: GeneralaState; set: (s: GeneralaState | null) => void }) {
   const [celda, setCelda] = useState<Casilla | null>(null);
   const [editando, setEditando] = useState<number | null>(null);
+  const [confirmando, setConfirmando] = useState(false);
   const ultima = useRef<Casilla | null>(null);
   const compu = useCompu();
   const r = resultado(s);
@@ -106,7 +108,7 @@ function Planilla({ s, set }: { s: GeneralaState; set: (s: GeneralaState | null)
     setCelda(null);
   };
   useTeclado((e) => {
-    if (editando !== null || promoGrandeActual()) return;
+    if (confirmando || editando !== null || promoGrandeActual()) return;
     if (esDeshacer(e)) {
       e.preventDefault();
       set(deshacer(s));
@@ -136,7 +138,7 @@ function Planilla({ s, set }: { s: GeneralaState; set: (s: GeneralaState | null)
     if (r.terminada) {
       void alTerminarPartida();
       set(null);
-    } else if (confirm('¿Terminar esta partida y empezar otra?')) set(null);
+    } else setConfirmando(true);
   };
   return (
     <main className="mx-auto flex min-h-dvh max-w-2xl flex-col ancho:max-w-none">
@@ -235,6 +237,7 @@ function Planilla({ s, set }: { s: GeneralaState; set: (s: GeneralaState | null)
           )}
         </div>
       </div>
+      {confirmando && <ConfirmarNueva onSi={() => set(null)} onNo={() => setConfirmando(false)} />}
       {editando !== null && (
         <EditarNombre
           nombre={s.jugadores[editando]}
