@@ -1,8 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { APP_NAME, CONTACTO, DESARROLLADOR, PRIVACIDAD_ACTUALIZADA } from '@/lib/app';
+import { metadatos } from '@/lib/seo';
 
-export const metadata: Metadata = { title: 'Política de privacidad' };
+export const metadata: Metadata = metadatos({
+  titulo: 'Política de privacidad',
+  descripcion: `Política de privacidad de ${APP_NAME}.`,
+  ruta: '/privacidad/',
+});
 
 // Si cambia qué datos se tratan (nuevo SDK, analítica, cuentas), actualizá este texto
 // y el formulario de seguridad de datos (taller/brain/anotador/tienda.md).
