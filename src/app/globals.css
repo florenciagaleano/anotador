@@ -19,6 +19,22 @@ body {
   overscroll-behavior: none;
 }
 
+@media print {
+  /* Sin esto, el modo oscuro imprime los márgenes en negro. */
+  :root {
+    color-scheme: light;
+  }
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  html,
+  body {
+    background: #fff;
+    color: #000;
+  }
+}
+
 /* Foco del teclado: borde blanco con separación oscura, visible sobre todos los colores de la app. */
 :focus-visible {
   outline: 3px solid #fff;
