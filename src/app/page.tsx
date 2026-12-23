@@ -22,6 +22,14 @@ export default function Home() {
           <span className="text-lg">Planilla para 2 a 6 jugadores.</span>
         </Link>
       </nav>
+      <section aria-labelledby="guias" className="text-center">
+        <h2 id="guias" className="text-lg font-semibold">Reglas y planillas</h2>
+        <ul className="mt-1 flex flex-col ancho:flex-row ancho:justify-center ancho:gap-6">
+          <li><Link href="/como-anotar-truco/" className="inline-block py-2 underline">Puntos del Truco</Link></li>
+          <li><Link href="/reglas-generala/" className="inline-block py-2 underline">Reglas de la Generala</Link></li>
+          <li><Link href="/planilla-generala/" className="inline-block py-2 underline">Planilla para imprimir</Link></li>
+        </ul>
+      </section>
       <p className="mt-auto pt-8 ancho:mt-0 text-center text-sm opacity-70">
         Tus partidas quedan guardadas solo en este dispositivo.{' '}
         <Link href="/privacidad/" className="underline">Privacidad</Link>

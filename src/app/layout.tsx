@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
-import { APP_NAME } from '@/lib/app';
-import { DESCRIPCION, URL_SITIO, metadatos } from '@/lib/seo';
+import { DESCRIPCION, TITULO_INICIO, URL_SITIO, metadatos } from '@/lib/seo';
 import { PromoGrande } from '@/components/Promo';
 import { SoloWeb } from '@/components/Web';
 
 export const metadata: Metadata = {
-  ...metadatos({ titulo: APP_NAME, descripcion: DESCRIPCION, ruta: '/' }),
+  ...metadatos({ titulo: TITULO_INICIO, descripcion: DESCRIPCION, ruta: '/' }),
   metadataBase: new URL(URL_SITIO),
   applicationName: 'Anotador',
   icons: { icon: '/iconos/favicon-48.png', apple: '/iconos/apple-touch-icon.png' },

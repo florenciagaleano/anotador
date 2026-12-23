@@ -19,6 +19,7 @@ Brain, pendientes y decisiones viven en el repo hermano `../taller` (`brain/anot
 - `src/lib/web.ts`: instalar y uso sin conexión. **Solo web:** dentro de la app de Android no se activa (`web.test.ts`).
 - `npm run build` termina con `scripts/generar-sw.mjs`, que arma `out/sw.js` desde `scripts/sw-plantilla.js`.
 - `src/lib/seo.ts`: título, descripción, URL canónica e imagen para compartir. `/privacidad/` no cambia de dirección: es la que revisa Google.
+- Guías (`/como-anotar-truco/`, `/reglas-generala/`, `/planilla-generala/`): usan `components/Guia.tsx`. Los puntajes de Generala salen de `src/lib/generala.ts`. Página nueva: sumala a `RUTAS`.
 - `src/lib/teclado.ts`: atajos de teclado, puros y con tests.
 
 ## Comandos
