@@ -13,7 +13,7 @@ export function Grupo({ n }: { n: number }) {
   return (
     <svg viewBox="0 0 60 60" className="h-14 w-14 ancho:h-[clamp(3rem,9vh,5.5rem)] ancho:w-auto" aria-hidden="true">
       {TRAZOS.slice(0, n).map((d) => (
-        <path key={d} d={d} stroke="currentColor" strokeWidth={5} strokeLinecap="round" fill="none" />
+        <path key={d} d={d} pathLength={1} className="trazo" stroke="currentColor" strokeWidth={5} strokeLinecap="round" fill="none" />
       ))}
     </svg>
   );

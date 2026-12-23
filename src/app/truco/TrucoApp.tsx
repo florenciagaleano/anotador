@@ -39,7 +39,7 @@ function Nueva({ onEmpezar }: { onEmpezar: (s: TrucoState) => void }) {
                 type="button"
                 aria-pressed={limite === l}
                 onClick={() => setLimite(l)}
-                className={`rounded-2xl py-5 text-3xl font-bold ${limite === l ? 'bg-amber-300 text-slate-900' : 'bg-white/10'}`}
+                className={`elevar rounded-2xl py-5 text-3xl font-bold ${limite === l ? 'bg-amber-300 text-slate-900' : 'bg-white/10'}`}
               >
                 {l}
               </button>
@@ -57,7 +57,7 @@ function Nueva({ onEmpezar }: { onEmpezar: (s: TrucoState) => void }) {
             <input value={n1} onChange={(e) => setN1(e.target.value)} placeholder="Ellos" maxLength={20} className="rounded-xl bg-white/10 px-4 py-3 text-xl" />
           </label>
         </div>
-        <button type="submit" className="mt-auto rounded-2xl bg-amber-300 py-5 text-2xl font-bold text-slate-900 active:scale-[0.98] ancho:mt-2 mouse:hover:bg-amber-200">
+        <button type="submit" className="elevar mt-auto rounded-2xl bg-amber-300 py-5 text-2xl font-bold text-slate-900 active:scale-[0.98] ancho:mt-2 mouse:hover:bg-amber-200">
           Empezar
         </button>
       </form>
@@ -110,7 +110,7 @@ function Fin({ s, g, set }: { s: TrucoState; g: Equipo; set: (s: TrucoState) => 
   const ref = useDialogo<HTMLDivElement>(true);
   return (
     <div ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-label={`Ganó ${s.nombres[g]}`} className="fixed inset-0 z-10 flex items-center justify-center bg-black/70 p-6">
-      <div className="w-full max-w-sm rounded-3xl bg-amber-300 p-6 text-center text-slate-900">
+      <div className="aparecer w-full max-w-sm rounded-3xl bg-amber-300 p-6 text-center text-slate-900">
         <p className="text-lg">¡Ganó!</p>
         <p className="my-2 text-4xl font-bold">{s.nombres[g]}</p>
         <p className="text-xl">{s.puntos[0]} a {s.puntos[1]}</p>
@@ -120,7 +120,7 @@ function Fin({ s, g, set }: { s: TrucoState; g: Equipo; set: (s: TrucoState) => 
               void alTerminarPartida();
               set(crearTruco({ limite: s.limite, nombres: s.nombres }));
             }}
-            className="rounded-2xl bg-slate-900 py-4 text-xl font-bold text-amber-300"
+            className="elevar rounded-2xl bg-slate-900 py-4 text-xl font-bold text-amber-300"
           >
             Revancha
           </button>
@@ -139,7 +139,7 @@ function Columna({ s, e, set }: { s: TrucoState; e: Equipo; set: (s: TrucoState)
   return (
     <section className="flex min-w-0 flex-col items-center gap-2 p-2 ancho:px-6 ancho:pb-4" aria-label={s.nombres[e]}>
       <h2 className="w-full truncate text-center text-xl font-bold ancho:text-3xl">{s.nombres[e]}</h2>
-      <p className="text-5xl font-bold tabular-nums ancho:text-[clamp(4rem,13vh,8rem)] ancho:leading-none" aria-live="polite">{p}</p>
+      <p className="text-5xl font-bold tabular-nums ancho:text-[clamp(4rem,13vh,8rem)] ancho:leading-none" aria-live="polite"><span key={p} className="saltito inline-block">{p}</span></p>
       <p className="h-6 text-base opacity-80 ancho:text-xl">{tramo ? `${enTramo} ${tramo}` : ''}</p>
       <div className="flex flex-1 flex-col items-center gap-2 ancho:justify-center">
         {s.limite === 30 ? (
@@ -156,13 +156,13 @@ function Columna({ s, e, set }: { s: TrucoState; e: Equipo; set: (s: TrucoState)
       </div>
       {/* Celu: +1 arriba de −1 y +3. Tablet y compu: los tres en fila. */}
       <div className="grid w-full grid-cols-2 gap-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] ancho:grid-cols-4 ancho:gap-3">
-        <button onClick={() => set(sumar(s, e))} className="col-span-2 rounded-2xl bg-amber-300 py-6 text-4xl font-bold text-slate-900 active:scale-95 mouse:hover:bg-amber-200" aria-label={`Sumar un punto a ${s.nombres[e]}`}>
+        <button onClick={() => set(sumar(s, e))} className="elevar col-span-2 rounded-2xl bg-amber-300 py-6 text-4xl font-bold text-slate-900 active:scale-95 mouse:hover:bg-amber-200" aria-label={`Sumar un punto a ${s.nombres[e]}`}>
           +1
         </button>
-        <button onClick={() => set(restar(s, e))} className="rounded-xl bg-white/10 py-3 text-xl active:bg-white/20 ancho:order-first ancho:rounded-2xl ancho:text-2xl mouse:hover:bg-white/20" aria-label={`Restar un punto a ${s.nombres[e]}`}>
+        <button onClick={() => set(restar(s, e))} className="elevar rounded-xl bg-white/10 py-3 text-xl active:bg-white/20 ancho:order-first ancho:rounded-2xl ancho:text-2xl mouse:hover:bg-white/20" aria-label={`Restar un punto a ${s.nombres[e]}`}>
           −1
         </button>
-        <button onClick={() => set(sumar(s, e, 3))} className="rounded-xl bg-white/10 py-3 text-xl active:bg-white/20 ancho:rounded-2xl ancho:text-2xl mouse:hover:bg-white/20" aria-label={`Sumar tres puntos a ${s.nombres[e]}`}>
+        <button onClick={() => set(sumar(s, e, 3))} className="elevar rounded-xl bg-white/10 py-3 text-xl active:bg-white/20 ancho:rounded-2xl ancho:text-2xl mouse:hover:bg-white/20" aria-label={`Sumar tres puntos a ${s.nombres[e]}`}>
           +3
         </button>
       </div>

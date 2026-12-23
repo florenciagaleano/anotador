@@ -13,11 +13,11 @@ export default function Home() {
         <p className="mt-1 text-lg opacity-80 ancho:mt-2 ancho:text-xl">Los puntos de la mesa, sin papel ni birome.</p>
       </header>
       <nav className="flex flex-col gap-4 ancho:mt-4 ancho:grid ancho:grid-cols-2 ancho:gap-6">
-        <Link href="/truco/" className="rounded-3xl bg-amber-300 p-6 text-slate-900 shadow-lg active:scale-[0.98] ancho:p-9 mouse:hover:bg-amber-200">
+        <Link href="/truco/" className="elevar rounded-3xl bg-amber-300 p-6 text-slate-900 shadow-lg active:scale-[0.98] ancho:p-9 mouse:hover:bg-amber-200">
           <span className="block text-3xl font-bold ancho:text-4xl">Truco</span>
           <span className="text-lg">A 15 o a 30, con palitos, malas y buenas.</span>
         </Link>
-        <Link href="/generala/" className="rounded-3xl bg-sky-300 p-6 text-slate-900 shadow-lg active:scale-[0.98] ancho:p-9 mouse:hover:bg-sky-200">
+        <Link href="/generala/" className="elevar rounded-3xl bg-sky-300 p-6 text-slate-900 shadow-lg active:scale-[0.98] ancho:p-9 mouse:hover:bg-sky-200">
           <span className="block text-3xl font-bold ancho:text-4xl">Generala</span>
           <span className="text-lg">Planilla para 2 a 6 jugadores.</span>
         </Link>

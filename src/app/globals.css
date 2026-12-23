@@ -29,3 +29,84 @@ body {
   outline: none;
   box-shadow: none;
 }
+
+@layer base {
+  /* "Dedito" sobre todo lo que se puede tocar. */
+  button:not(:disabled),
+  a[href],
+  summary,
+  label:has(input[type='checkbox']),
+  input[type='checkbox'] {
+    cursor: pointer;
+  }
+
+  /* Con mouse, los cambios de color y de tamaño son suaves. */
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    button,
+    a[href] {
+      transition: scale 150ms ease-out, background-color 150ms ease-out, box-shadow 150ms ease-out;
+    }
+  }
+}
+
+/* Movimientos: solo con mouse (el celu y la app quedan igual) y si la persona no pidió menos movimiento. */
+
+/* Botón que crece apenas al pasar por encima y se hunde al apretarlo. */
+@utility elevar {
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    &:hover:not(:disabled) {
+      scale: 1.02;
+      box-shadow: 0 8px 20px rgb(0 0 0 / 0.3);
+    }
+    &:active:not(:disabled) {
+      scale: 0.98;
+      box-shadow: none;
+    }
+  }
+}
+
+/* Número que cambia: un saltito. */
+@utility saltito {
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    animation: saltito 220ms ease-out;
+  }
+}
+
+/* Palito nuevo: se dibuja. El trazo lleva pathLength={1}. */
+@utility trazo {
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    animation: trazo 260ms ease-out;
+  }
+}
+
+/* Cartel que aparece. */
+@utility aparecer {
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    animation: aparecer 180ms ease-out;
+  }
+}
+
+@keyframes saltito {
+  from {
+    scale: 0.8;
+  }
+  60% {
+    scale: 1.08;
+  }
+}
+@keyframes trazo {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
