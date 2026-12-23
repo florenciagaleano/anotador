@@ -1,7 +1,7 @@
 // Reglas del anotador de Generala (2–6 jugadores). Puro: sin React ni almacenamiento.
 // Variante más común en Argentina (ver taller/brain/pendientes/anotador.md, AN-03):
 // escalera 20/25, full 30/35, póker 40/45 (armado/servido), generala 50,
-// generala servida gana la partida, generala doble 100 (solo con la generala anotada).
+// generala servida 55 (o, si se elige, gana la partida), generala doble 100 (solo con la generala anotada).
 
 export const NUMEROS = ['1', '2', '3', '4', '5', '6'] as const;
 export const JUEGOS = ['escalera', 'full', 'poker', 'generala', 'doble'] as const;
@@ -23,13 +23,13 @@ export const MAX_NOMBRE = 20;
 const MAX_HISTORIAL = 200;
 
 export interface GeneralaConfig {
-  /** Si es true, una generala servida gana la partida en el acto. */
+  /** Si es true, una generala servida gana la partida en el acto. Si es false, vale 55. */
   generalaServidaGana: boolean;
   /** Si es true, la doble solo se puede anotar con la generala ya anotada (no tachada). */
   dobleRequiereGenerala: boolean;
 }
 
-export const CONFIG_POR_DEFECTO: GeneralaConfig = { generalaServidaGana: true, dobleRequiereGenerala: true };
+export const CONFIG_POR_DEFECTO: GeneralaConfig = { generalaServidaGana: false, dobleRequiereGenerala: true };
 
 export type Fila = Record<Categoria, number | null>;
 
@@ -54,11 +54,15 @@ function filaVacia(): Fila {
   return Object.fromEntries(CATEGORIAS.map((c) => [c, null])) as Fila;
 }
 
+function nombreValido(nombre: string, i: number): string {
+  return nombre.trim().slice(0, MAX_NOMBRE) || `Jugador ${i + 1}`;
+}
+
 export function crearGenerala(opts: { jugadores: string[]; config?: Partial<GeneralaConfig> }): GeneralaState {
   const n = opts.jugadores.length;
   if (n < MIN_JUGADORES || n > MAX_JUGADORES) throw new Error(`Tienen que ser de ${MIN_JUGADORES} a ${MAX_JUGADORES} jugadores`);
   return {
-    jugadores: opts.jugadores.map((j, i) => j.trim().slice(0, MAX_NOMBRE) || `Jugador ${i + 1}`),
+    jugadores: opts.jugadores.map(nombreValido),
     config: { ...CONFIG_POR_DEFECTO, ...opts.config },
     planilla: opts.jugadores.map(filaVacia),
     ganadorServida: null,
@@ -81,7 +85,12 @@ export function opciones(s: GeneralaState, jugador: number, c: Categoria): Opcio
   }
   if (c === 'generala') {
     const ops: Opcion[] = [{ valor: PUNTOS_GENERALA, servida: false, etiqueta: String(PUNTOS_GENERALA) }];
-    if (s.config.generalaServidaGana) ops.push({ valor: PUNTOS_GENERALA, servida: true, etiqueta: 'Servida (gana)' });
+    const servida = PUNTOS_GENERALA + BONO_SERVIDA;
+    ops.push(
+      s.config.generalaServidaGana
+        ? { valor: PUNTOS_GENERALA, servida: true, etiqueta: 'Servida (gana)' }
+        : { valor: servida, servida: true, etiqueta: `${servida} servida` },
+    );
     return ops;
   }
   // doble
@@ -114,6 +123,12 @@ export function anotar(s: GeneralaState, jugador: number, c: Categoria, valor: n
 export function tachar(s: GeneralaState, jugador: number, c: Categoria): GeneralaState {
   validarCasilla(s, jugador, c);
   return conCasilla(s, jugador, c, 0, s.ganadorServida);
+}
+
+/** Cambia el nombre de un jugador sin tocar los puntos ni el historial (deshacer no lo revierte). */
+export function renombrar(s: GeneralaState, jugador: number, nombre: string): GeneralaState {
+  if (!Number.isInteger(jugador) || jugador < 0 || jugador >= s.jugadores.length) throw new Error('Jugador inexistente');
+  return { ...s, jugadores: s.jugadores.map((j, i) => (i === jugador ? nombreValido(nombre, i) : j)) };
 }
 
 export function deshacer(s: GeneralaState): GeneralaState {

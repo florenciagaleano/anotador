@@ -6,13 +6,16 @@ import { alTerminarPartida } from '@/lib/anuncios';
 import { esGenerala } from '@/lib/storage';
 import {
   CATEGORIAS,
+  CONFIG_POR_DEFECTO,
   MAX_JUGADORES,
+  MAX_NOMBRE,
   MIN_JUGADORES,
   NOMBRE_CATEGORIA,
   anotar,
   crearGenerala,
   deshacer,
   opciones,
+  renombrar,
   resultado,
   tachar,
   total,
@@ -29,13 +32,13 @@ export function GeneralaApp() {
 
 function Nueva({ onEmpezar }: { onEmpezar: (s: GeneralaState) => void }) {
   const [nombres, setNombres] = useState<string[]>(['', '']);
-  const [servidaGana, setServidaGana] = useState(true);
-  const [dobleConGenerala, setDobleConGenerala] = useState(true);
+  const [servidaGana, setServidaGana] = useState(CONFIG_POR_DEFECTO.generalaServidaGana);
+  const [dobleConGenerala, setDobleConGenerala] = useState(CONFIG_POR_DEFECTO.dobleRequiereGenerala);
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col">
       <Encabezado titulo="Generala" />
       <form
-        className="flex flex-1 flex-col gap-4 p-4"
+        className="flex flex-1 flex-col gap-4 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
         onSubmit={(e) => {
           e.preventDefault();
           onEmpezar(crearGenerala({ jugadores: nombres, config: { generalaServidaGana: servidaGana, dobleRequiereGenerala: dobleConGenerala } }));
@@ -48,7 +51,7 @@ function Nueva({ onEmpezar }: { onEmpezar: (s: GeneralaState) => void }) {
               value={n}
               onChange={(e) => setNombres(nombres.map((x, j) => (j === i ? e.target.value : x)))}
               placeholder={`Jugador ${i + 1}`}
-              maxLength={20}
+              maxLength={MAX_NOMBRE}
               aria-label={`Nombre del jugador ${i + 1}`}
               className="flex-1 rounded-xl bg-white/10 px-4 py-3 text-xl"
             />
@@ -74,7 +77,7 @@ function Nueva({ onEmpezar }: { onEmpezar: (s: GeneralaState) => void }) {
             <input type="checkbox" checked={dobleConGenerala} onChange={(e) => setDobleConGenerala(e.target.checked)} className="h-6 w-6" />
             La doble solo vale con la generala anotada
           </label>
-          <p className="mt-3 text-sm opacity-70">Escalera 20, full 30, póker 40 (+5 si es servido). Generala 50, doble 100.</p>
+          <p className="mt-3 text-sm opacity-70">Escalera 20, full 30, póker 40, generala 50 (+5 si es servida{servidaGana ? ', salvo la generala, que gana' : ''}). Doble 100.</p>
         </details>
         <button type="submit" className="mt-auto rounded-2xl bg-sky-300 py-5 text-2xl font-bold text-slate-900 active:scale-[0.98]">
           Empezar
@@ -86,6 +89,7 @@ function Nueva({ onEmpezar }: { onEmpezar: (s: GeneralaState) => void }) {
 
 function Planilla({ s, set }: { s: GeneralaState; set: (s: GeneralaState | null) => void }) {
   const [celda, setCelda] = useState<{ j: number; c: Categoria } | null>(null);
+  const [editando, setEditando] = useState<number | null>(null);
   const r = resultado(s);
   const nueva = () => {
     if (r.terminada) {
@@ -96,9 +100,6 @@ function Planilla({ s, set }: { s: GeneralaState; set: (s: GeneralaState | null)
   return (
     <main className="mx-auto flex min-h-dvh max-w-2xl flex-col">
       <Encabezado titulo="Generala">
-        <button onClick={() => set(deshacer(s))} disabled={s.historial.length === 0} className="rounded-xl px-3 py-2 text-lg active:bg-white/10 disabled:opacity-30" aria-label="Deshacer">
-          ↶
-        </button>
         <button onClick={nueva} className="rounded-xl px-3 py-2 text-lg active:bg-white/10">
           Nueva
         </button>
@@ -109,8 +110,15 @@ function Planilla({ s, set }: { s: GeneralaState; set: (s: GeneralaState | null)
             <tr>
               <th className="w-20" />
               {s.jugadores.map((j, i) => (
-                <th key={i} scope="col" className="break-words px-0.5 py-2 align-bottom text-sm leading-tight font-bold">
-                  {j}
+                <th key={i} scope="col" className="p-0.5 align-bottom">
+                  <button
+                    onClick={() => setEditando(i)}
+                    aria-label={`Cambiar el nombre de ${j}`}
+                    className="min-h-12 w-full break-words rounded-lg px-0.5 py-1 text-sm leading-tight font-bold active:bg-white/10"
+                  >
+                    {j}
+                    <span aria-hidden className="block text-xs font-normal opacity-60">✎</span>
+                  </button>
                 </th>
               ))}
             </tr>
@@ -147,6 +155,27 @@ function Planilla({ s, set }: { s: GeneralaState; set: (s: GeneralaState | null)
           </tbody>
         </table>
       </div>
+      {!r.terminada && (
+        <div className="sticky bottom-0 mt-auto border-t border-white/15 bg-[#0f3d2e] px-3 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          <button
+            onClick={() => set(deshacer(s))}
+            disabled={s.historial.length === 0}
+            className="w-full rounded-2xl bg-white/15 py-3 text-xl font-bold active:bg-white/25 disabled:opacity-40"
+          >
+            ↶ Deshacer
+          </button>
+        </div>
+      )}
+      {editando !== null && (
+        <EditarNombre
+          nombre={s.jugadores[editando]}
+          onCerrar={() => setEditando(null)}
+          onGuardar={(nombre) => {
+            set(renombrar(s, editando, nombre));
+            setEditando(null);
+          }}
+        />
+      )}
       {celda && (
         <Selector
           s={s}
@@ -176,6 +205,42 @@ function Planilla({ s, set }: { s: GeneralaState; set: (s: GeneralaState | null)
         </div>
       )}
     </main>
+  );
+}
+
+function EditarNombre({ nombre, onCerrar, onGuardar }: { nombre: string; onCerrar: () => void; onGuardar: (n: string) => void }) {
+  const [valor, setValor] = useState(nombre);
+  return (
+    <div className="fixed inset-0 z-20 flex items-end bg-black/60" onClick={onCerrar}>
+      <form
+        role="dialog"
+        aria-modal="true"
+        aria-label={`Cambiar el nombre de ${nombre}`}
+        className="flex w-full flex-col gap-3 rounded-t-3xl bg-slate-800 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+        onClick={(e) => e.stopPropagation()}
+        onSubmit={(e) => {
+          e.preventDefault();
+          onGuardar(valor);
+        }}
+      >
+        <label className="flex flex-col gap-2 text-lg">
+          Nombre
+          <input
+            autoFocus
+            value={valor}
+            onChange={(e) => setValor(e.target.value)}
+            onFocus={(e) => e.target.select()}
+            maxLength={MAX_NOMBRE}
+            enterKeyHint="done"
+            className="w-full rounded-xl bg-white/10 px-4 py-3 text-xl"
+          />
+        </label>
+        <div className="grid grid-cols-2 gap-3">
+          <button type="submit" className="rounded-2xl bg-sky-300 py-4 text-xl font-bold text-slate-900">Guardar</button>
+          <button type="button" onClick={onCerrar} className="rounded-2xl bg-white/10 py-4 text-xl">Cancelar</button>
+        </div>
+      </form>
+    </div>
   );
 }
 

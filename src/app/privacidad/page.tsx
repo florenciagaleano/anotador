@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: 'Política de privacidad' };
 // y el formulario de seguridad de datos (taller/brain/anotador/tienda.md).
 export default function Privacidad() {
   return (
-    <main className="mx-auto max-w-2xl p-6 pt-[max(1.5rem,env(safe-area-inset-top))] leading-relaxed">
+    <main className="mx-auto max-w-2xl p-6 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] leading-relaxed">
       <Link href="/" className="text-lg underline">← Inicio</Link>
       <h1 className="mt-4 text-3xl font-bold">Política de privacidad de {APP_NAME}</h1>
       <p className="mt-1 text-sm opacity-70">Última actualización: {PRIVACIDAD_ACTUALIZADA}</p>

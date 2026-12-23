@@ -28,6 +28,15 @@ describe('guardar y cargar', () => {
     guardar('generala', s, m);
     expect(cargar('generala', esGenerala, m)).toEqual(s);
   });
+  it('conserva la generala servida de 55 y las partidas viejas donde la servida gana', () => {
+    const m = memoria();
+    const nueva = anotar(crearGenerala({ jugadores: ['A', 'B'] }), 0, 'generala', 55, true);
+    guardar('generala', nueva, m);
+    expect(cargar('generala', esGenerala, m)).toEqual(nueva);
+    const vieja = anotar(crearGenerala({ jugadores: ['A', 'B'], config: { generalaServidaGana: true } }), 0, 'generala', 50, true);
+    guardar('generala', vieja, m);
+    expect(cargar('generala', esGenerala, m)).toEqual(vieja);
+  });
   it('devuelve null si no hay nada, si está roto o si no tiene la forma esperada', () => {
     const m = memoria();
     expect(cargar('truco', esTruco, m)).toBeNull();

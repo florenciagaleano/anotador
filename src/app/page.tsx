@@ -4,7 +4,7 @@ import { Banner, OpcionesPrivacidad } from '@/components/Banner';
 
 export default function Home() {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-6 p-6 pt-[max(2rem,env(safe-area-inset-top))]">
+    <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-6 p-6 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
       <header className="text-center">
         <h1 className="text-3xl font-bold leading-tight">{APP_NAME}</h1>
         <p className="mt-1 text-lg opacity-80">Los puntos de la mesa, sin papel ni birome.</p>
