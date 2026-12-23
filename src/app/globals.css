@@ -1,5 +1,12 @@
 @import 'tailwindcss';
 
+/* Tablet y compu. Con alto mínimo: un celu acostado es ancho pero bajo, y sigue con el diseño de celu. */
+@custom-variant ancho (@media (min-width: 48rem) and (min-height: 30rem));
+/* Compu: lugar para un panel al costado. Si cambia, cambialo también en src/components/pantalla.ts. */
+@custom-variant compu (@media (min-width: 64rem) and (min-height: 30rem));
+/* Hay mouse: seguramente también teclado. */
+@custom-variant mouse (@media (hover: hover) and (pointer: fine));
+
 :root {
   color-scheme: dark;
 }
@@ -10,4 +17,15 @@ body {
   color: #f8f5ec;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior: none;
+}
+
+/* Foco del teclado: borde blanco con separación oscura, visible sobre todos los colores de la app. */
+:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #0f172a;
+}
+[role='dialog']:focus-visible {
+  outline: none;
+  box-shadow: none;
 }

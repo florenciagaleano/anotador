@@ -1,11 +1,15 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { APP_NAME } from '@/lib/app';
+import { DESCRIPCION, URL_SITIO, metadatos } from '@/lib/seo';
 import { PromoGrande } from '@/components/Promo';
+import { SoloWeb } from '@/components/Web';
 
 export const metadata: Metadata = {
-  title: APP_NAME,
-  description: 'Los puntos del Truco y la Generala, sin papel ni birome.',
+  ...metadatos({ titulo: APP_NAME, descripcion: DESCRIPCION, ruta: '/' }),
+  metadataBase: new URL(URL_SITIO),
+  applicationName: 'Anotador',
+  icons: { icon: '/iconos/favicon-48.png', apple: '/iconos/apple-touch-icon.png' },
 };
 
 export const viewport: Viewport = {
@@ -21,6 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-dvh antialiased">
         {children}
         <PromoGrande />
+        <SoloWeb />
       </body>
     </html>
   );

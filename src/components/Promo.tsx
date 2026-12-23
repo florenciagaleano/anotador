@@ -22,7 +22,7 @@ export function PromoChica({ promo }: { promo: Promo }) {
       rel="noopener noreferrer"
       onClick={(e) => abrir(e, url)}
       style={{ backgroundImage: fondoPromo(promo, 0.55) }}
-      className="flex items-center gap-3 rounded-2xl bg-slate-900 bg-cover bg-center p-3 text-white shadow-lg"
+      className="flex items-center gap-3 rounded-2xl bg-slate-900 bg-cover bg-center p-3 text-white shadow-lg ancho:mx-auto ancho:w-full ancho:max-w-xl"
     >
       <img src={promo.marca} alt="" width={48} height={48} className="h-10 w-10 shrink-0 object-contain" />
       <span className="min-w-0 flex-1">

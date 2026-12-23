@@ -11,7 +11,7 @@ const TRAZOS = [
 
 export function Grupo({ n }: { n: number }) {
   return (
-    <svg viewBox="0 0 60 60" className="h-14 w-14" aria-hidden="true">
+    <svg viewBox="0 0 60 60" className="h-14 w-14 ancho:h-[clamp(3rem,9vh,5.5rem)] ancho:w-auto" aria-hidden="true">
       {TRAZOS.slice(0, n).map((d) => (
         <path key={d} d={d} stroke="currentColor" strokeWidth={5} strokeLinecap="round" fill="none" />
       ))}
@@ -19,11 +19,11 @@ export function Grupo({ n }: { n: number }) {
   );
 }
 
-/** Dibuja `puntos` palitos (máx. 15 por bloque) en grupos de a 5, uno debajo del otro. */
+/** Dibuja `puntos` palitos (máx. 15 por bloque) en grupos de a 5, uno debajo del otro (en tablet y compu, en fila). */
 export function Palitos({ puntos }: { puntos: number }) {
   const grupos = palitos(puntos);
   return (
-    <div className="flex min-h-[11rem] flex-col items-center gap-1" role="img" aria-label={`${puntos} ${puntos === 1 ? 'punto' : 'puntos'}`}>
+    <div className="flex min-h-[11rem] flex-col items-center gap-1 ancho:min-h-[clamp(3rem,9vh,5.5rem)] ancho:flex-row ancho:justify-center ancho:gap-4" role="img" aria-label={`${puntos} ${puntos === 1 ? 'punto' : 'puntos'}`}>
       {grupos.map((n, i) => (
         <Grupo key={i} n={n} />
       ))}
