@@ -117,7 +117,7 @@ function Columna({ s, e, set }: { s: TrucoState; e: Equipo; set: (s: TrucoState)
       <h2 className="w-full truncate text-center text-xl font-bold">{s.nombres[e]}</h2>
       <p className="text-5xl font-bold tabular-nums" aria-live="polite">{p}</p>
       <p className="h-6 text-base opacity-80">{tramo ? `${enTramo} ${tramo}` : ''}</p>
-      <div className="flex flex-1 flex-col items-center gap-2">
+      <div className={`flex flex-1 flex-col items-center gap-2 ${s.limite === 30 ? 'tablero-30' : ''}`}>
         {s.limite === 30 ? (
           <>
             <span className="text-sm font-semibold uppercase tracking-wide opacity-80">Malas</span>
@@ -130,16 +130,19 @@ function Columna({ s, e, set }: { s: TrucoState; e: Equipo; set: (s: TrucoState)
           <Palitos puntos={p} />
         )}
       </div>
-      <button onClick={() => set(sumar(s, e))} className="w-full rounded-2xl bg-amber-300 py-6 text-4xl font-bold text-slate-900 active:scale-95" aria-label={`Sumar un punto a ${s.nombres[e]}`}>
-        +1
-      </button>
-      <div className="grid w-full grid-cols-2 gap-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
-        <button onClick={() => set(restar(s, e))} className="rounded-xl bg-white/10 py-3 text-xl active:bg-white/20" aria-label={`Restar un punto a ${s.nombres[e]}`}>
-          −1
+      {/* Siempre a la vista y por encima de los botones del celu, aunque el tablero no entre (letra grande). */}
+      <div className="sticky bottom-0 flex w-full flex-col gap-2 bg-[#0f3d2e] pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+        <button onClick={() => set(sumar(s, e))} className="w-full rounded-2xl bg-amber-300 py-6 text-4xl font-bold text-slate-900 active:scale-95" aria-label={`Sumar un punto a ${s.nombres[e]}`}>
+          +1
         </button>
-        <button onClick={() => set(sumar(s, e, 3))} className="rounded-xl bg-white/10 py-3 text-xl active:bg-white/20" aria-label={`Sumar tres puntos a ${s.nombres[e]}`}>
-          +3
-        </button>
+        <div className="grid w-full grid-cols-2 gap-2">
+          <button onClick={() => set(restar(s, e))} className="rounded-xl bg-white/10 py-3 text-xl active:bg-white/20" aria-label={`Restar un punto a ${s.nombres[e]}`}>
+            −1
+          </button>
+          <button onClick={() => set(sumar(s, e, 3))} className="rounded-xl bg-white/10 py-3 text-xl active:bg-white/20" aria-label={`Sumar tres puntos a ${s.nombres[e]}`}>
+            +3
+          </button>
+        </div>
       </div>
     </section>
   );
