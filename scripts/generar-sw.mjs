@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 /** Archivos que no hacen falta sin conexión. */
-const AFUERA = /^(sw\.js|robots\.txt|sitemap\.xml|compartir\.jpg|_not-found(\/|\.).*|404(\/|\.).*|.*\.map)$/;
+const AFUERA = /^(sw\.js|robots\.txt|sitemap\.xml|compartir\.jpg|google[0-9a-f]+\.html|_not-found(\/|\.).*|404(\/|\.).*|.*\.map)$/;
 
 /** Rutas dentro de out/ (con /) → URLs a guardar. `x/index.html` se pide como `x/`. */
 export function urlsParaGuardar(rutas) {
