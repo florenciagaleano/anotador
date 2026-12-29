@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ADMOB_APP_ID_PRUEBA, conAdmobAppId, conVersion, elegirAppId, versionCodeValido } from './android-config';
+import { ADMOB_APP_ID_PRUEBA, conAdmobAppId, conArranque, conVersion, elegirAppId, versionCodeValido } from './android-config';
 
 const MANIFEST = `<manifest>
     <application android:label="x">
@@ -22,6 +22,29 @@ describe('conAdmobAppId', () => {
   });
   it('falla si el manifest no tiene <application>', () => {
     expect(() => conAdmobAppId('<manifest/>', ADMOB_APP_ID_PRUEBA)).toThrow();
+  });
+});
+
+describe('conArranque', () => {
+  const STYLES = `<resources>
+    <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:background">@null</item>
+    </style>
+    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <item name="android:background">@drawable/splash</item>
+    </style>
+</resources>`;
+  it('cambia la imagen genérica por el ícono sobre verde, sin tocar los otros temas', () => {
+    const s = conArranque(STYLES);
+    expect(s).not.toContain('@drawable/splash');
+    expect(s).toContain('<item name="windowSplashScreenBackground">#0f3d2e</item>');
+    expect(s).toContain('<item name="android:background">@null</item>');
+  });
+  it('correrlo dos veces da lo mismo (el workflow lo corre dos veces)', () => {
+    expect(conArranque(conArranque(STYLES))).toBe(conArranque(STYLES));
+  });
+  it('falla si Capacitor cambió el tema', () => {
+    expect(() => conArranque('<resources/>')).toThrow();
   });
 });
 

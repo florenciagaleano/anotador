@@ -6,6 +6,8 @@ const config: CapacitorConfig = {
   appId: 'ar.anotador.app',
   appName: 'Anotador',
   webDir: 'out',
+  // Verde del paño: sin destello blanco entre el arranque de Android y el splash.
+  backgroundColor: '#0f3d2e',
   android: {
     // Sin contenido remoto: todo el sitio va dentro del APK/AAB.
     allowMixedContent: false,
