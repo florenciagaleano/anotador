@@ -1,0 +1,97 @@
+/* Las imágenes son las capas del ícono (assets/icon-foreground.png). Todas ocupan el mismo cuadro de 544×288. */
+.splash {
+  display: none;
+}
+
+[data-splash] .splash {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #0f3d2e;
+  animation: splash-irse 0.25s ease-in 1.45s forwards;
+}
+
+.splash-dibujo {
+  position: relative;
+  width: min(13.5rem, 60vw);
+  aspect-ratio: 544 / 288;
+}
+
+.splash-dibujo i {
+  position: absolute;
+  inset: 0;
+  background: center / 100% 100% no-repeat;
+}
+
+/* Cada palito muestra su franja de la misma imagen y se "escribe" de arriba hacia abajo. */
+.splash-palito {
+  --izq: 0%;
+  --der: 84.6%;
+  background-image: url('/splash/palitos.webp') !important;
+  animation: splash-palito 0.16s ease-out both;
+}
+.splash-palito:nth-child(2) { --izq: 15.4%; --der: 73.9%; animation-delay: 0.1s; }
+.splash-palito:nth-child(3) { --izq: 26.1%; --der: 63%; animation-delay: 0.2s; }
+.splash-palito:nth-child(4) { --izq: 37%; --der: 46%; animation-delay: 0.3s; }
+
+.splash-tachado {
+  background-image: url('/splash/tachado.webp') !important;
+  animation: splash-tachado 0.18s ease-out 0.44s both;
+}
+
+.splash-dado {
+  background-image: url('/splash/dado.webp') !important;
+  transform-origin: 76.7% 52.3%;
+  animation: splash-dado 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.25) 0.5s both;
+}
+
+.splash-nombre {
+  margin-top: 1.25rem;
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #f8f5ec;
+  animation: splash-subir 0.3s ease-out 0.6s both;
+}
+
+.splash-autor {
+  position: absolute;
+  bottom: max(2rem, calc(env(safe-area-inset-bottom) + 1.25rem));
+  font-size: 0.875rem;
+  color: rgb(248 245 236 / 0.75);
+  animation: splash-aparecer 0.3s ease-out 0.7s both;
+}
+
+@keyframes splash-palito {
+  from { clip-path: inset(0 var(--der) 100% var(--izq)); }
+  to { clip-path: inset(0 var(--der) 0 var(--izq)); }
+}
+@keyframes splash-tachado {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes splash-dado {
+  from { opacity: 0; transform: translateX(70%) rotate(270deg); }
+  30% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+@keyframes splash-subir {
+  from { opacity: 0; transform: translateY(0.75rem); }
+}
+@keyframes splash-aparecer {
+  from { opacity: 0; }
+}
+@keyframes splash-irse {
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* Sin movimiento: aparece quieto y se va antes. */
+@media (prefers-reduced-motion: reduce) {
+  [data-splash] .splash { animation-delay: 0.9s; }
+  .splash :is(i, p) { animation: none; }
+  .splash-palito { clip-path: inset(0 var(--der) 0 var(--izq)); }
+}
