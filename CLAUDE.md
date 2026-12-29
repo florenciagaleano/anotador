@@ -21,6 +21,13 @@ Si cambiás algo de eso, actualizá `brain/apps.md` en `taller`.
 - Sin IDs reales de AdMob se muestran solo los anuncios propios; con IDs reales, AdMob primero y el propio de respaldo.
 - `src/app/` — pantallas. Mobile-first, botones grandes, español rioplatense.
 
+## Web (https://anotador-truco-generala.netlify.app)
+- El mismo código genera la web y la app. Variantes de Tailwind en `globals.css`: `ancho:` (tablet y compu), `compu:` (panel al costado) y `mouse:`. Sin variante = celu: no lo cambies al tocar la compu.
+- `src/lib/web.ts`: instalar y uso sin conexión. **Solo web:** dentro de la app de Android no se activa (`web.test.ts`).
+- `npm run build` termina con `scripts/generar-sw.mjs`, que arma `out/sw.js` desde `scripts/sw-plantilla.js`.
+- `src/lib/seo.ts`: título, descripción, URL canónica e imagen para compartir. `/privacidad/` no cambia de dirección: es la que revisa Google.
+- `src/lib/teclado.ts`: atajos de teclado, puros y con tests.
+
 ## Comandos
 - `npm run typecheck && npm test && npm run build` antes de cada commit.
 - `npm run check:tests` — falla si hay `.skip/.only/.todo`.

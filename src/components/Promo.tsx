@@ -22,7 +22,7 @@ export function PromoChica({ promo }: { promo: Promo }) {
       rel="noopener noreferrer"
       onClick={(e) => abrir(e, url)}
       style={{ backgroundImage: fondoPromo(promo, 0.55) }}
-      className="flex items-center gap-3 rounded-2xl bg-slate-900 bg-cover bg-center p-3 text-white shadow-lg"
+      className="elevar flex items-center gap-3 rounded-2xl bg-slate-900 bg-cover bg-center p-3 text-white shadow-lg ancho:mx-auto ancho:w-full ancho:max-w-xl"
     >
       <img src={promo.marca} alt="" width={48} height={48} className="h-10 w-10 shrink-0 object-contain" />
       <span className="min-w-0 flex-1">
@@ -70,7 +70,7 @@ export function PromoGrande() {
       <button
         ref={cerrar}
         onClick={cerrarPromoGrande}
-        className="self-end rounded-full bg-white px-5 py-3 text-lg font-bold text-slate-900 shadow-lg active:scale-95"
+        className="elevar self-end rounded-full bg-white px-5 py-3 text-lg font-bold text-slate-900 shadow-lg active:scale-95"
       >
         ✕ Cerrar
       </button>
@@ -100,7 +100,7 @@ export function PromoGrande() {
             abrir(e, url);
             cerrarPromoGrande();
           }}
-          className="mt-4 inline-block rounded-full bg-amber-400 px-8 py-3 text-xl font-bold text-[#1e3a5f] active:scale-95"
+          className="elevar mt-4 inline-block rounded-full bg-amber-400 px-8 py-3 text-xl font-bold text-[#1e3a5f] active:scale-95"
         >
           {promo.accion}
         </a>
