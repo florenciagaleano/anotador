@@ -8,3 +8,5 @@
 Los íconos de la web (`public/iconos/`) son estos mismos achicados: `icono-*`, `favicon-48` y `apple-touch-icon` salen de `icon-only.png`; `icono-maskable-512`, de foreground + background. `anotador-marca.webp` y `public/compartir.jpg` salen de `taller/brain/promos/`. Si cambia el ícono, hay que rehacerlos.
 
 Las versiones con el nombre "Anotador" están en `taller/brain/promos/` (ficha de Play y anuncio cruzado). Vienen de Recraft (Flor, 17/12).
+
+`public/splash/` tiene las mismas piezas de `icon-foreground.png` por separado (palitos, tachado y dado) para el splash animado. Si cambia el ícono, hay que rehacerlas.

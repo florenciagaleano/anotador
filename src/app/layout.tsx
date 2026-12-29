@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { DESCRIPCION, TITULO_INICIO, URL_SITIO, metadatos } from '@/lib/seo';
 import { PromoGrande } from '@/components/Promo';
+import { Splash } from '@/components/Splash';
 import { SoloWeb } from '@/components/Web';
 
 export const metadata: Metadata = {
@@ -20,8 +21,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-AR">
+    // El script del splash marca <html> antes de que arranque React.
+    <html lang="es-AR" suppressHydrationWarning>
       <body className="min-h-dvh antialiased">
+        <Splash />
         {children}
         <PromoGrande />
         <SoloWeb />
