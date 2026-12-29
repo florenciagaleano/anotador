@@ -141,7 +141,7 @@ function Columna({ s, e, set }: { s: TrucoState; e: Equipo; set: (s: TrucoState)
       <h2 className="w-full truncate text-center text-xl font-bold ancho:text-3xl">{s.nombres[e]}</h2>
       <p className="text-5xl font-bold tabular-nums ancho:text-[clamp(4rem,13vh,8rem)] ancho:leading-none" aria-live="polite">{p}</p>
       <p className="h-6 text-base opacity-80 ancho:text-xl">{tramo ? `${enTramo} ${tramo}` : ''}</p>
-      <div className="flex flex-1 flex-col items-center gap-2 ancho:justify-center">
+      <div className={`flex flex-1 flex-col items-center gap-2 ancho:justify-center ${s.limite === 30 ? 'tablero-30' : ''}`}>
         {s.limite === 30 ? (
           <>
             <span className="text-sm font-semibold uppercase tracking-wide opacity-80">Malas</span>
@@ -154,8 +154,8 @@ function Columna({ s, e, set }: { s: TrucoState; e: Equipo; set: (s: TrucoState)
           <Palitos puntos={p} />
         )}
       </div>
-      {/* Celu: +1 arriba de −1 y +3. Tablet y compu: los tres en fila. */}
-      <div className="grid w-full grid-cols-2 gap-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] ancho:grid-cols-4 ancho:gap-3">
+      {/* Celu: +1 arriba de −1 y +3, siempre a la vista y por encima de los botones de Android. Tablet y compu: los tres en fila. */}
+      <div className="sticky bottom-0 grid w-full grid-cols-2 gap-2 bg-[#0f3d2e] pb-[max(0.5rem,env(safe-area-inset-bottom))] ancho:static ancho:grid-cols-4 ancho:gap-3">
         <button onClick={() => set(sumar(s, e))} className="col-span-2 rounded-2xl bg-amber-300 py-6 text-4xl font-bold text-slate-900 active:scale-95 mouse:hover:bg-amber-200" aria-label={`Sumar un punto a ${s.nombres[e]}`}>
           +1
         </button>

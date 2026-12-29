@@ -3,6 +3,13 @@
 Anotador de Truco y Generala para Android. ID `ar.anotador.app` (no se cambia nunca), nombre bajo el ícono "Anotador" (AN-01, en `taller`).
 Brain, pendientes y decisiones viven en el repo hermano `../taller` (`brain/anotador/`, `brain/pendientes/anotador.md`).
 
+## Antes de empezar
+Leé el estado de las apps (sitios publicados, Netlify, Google Play, firma y qué falta). Puede que lo que vas a proponer ya exista:
+```bash
+gh api repos/florenciagaleano/taller/contents/brain/apps.md -H "Accept: application/vnd.github.raw"
+```
+Si cambiás algo de eso, actualizá `brain/apps.md` en `taller`.
+
 ## Stack (taller/brain/decisiones/0003)
 - Next.js estático (`output: 'export'` → `out/`) + TypeScript + Tailwind 4 + Vitest.
 - Empaquetado Android con Capacitor; anuncios con `@capacitor-community/admob`.

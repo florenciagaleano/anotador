@@ -45,3 +45,25 @@ body {
   outline: none;
   box-shadow: none;
 }
+
+/* Franja opaca detrás de los botones de Android: si una pantalla es más alta que el celu,
+   lo que se desplaza pasa por debajo y no se mezcla con los botones. Va debajo de los carteles (z-10 o más). */
+body::after {
+  content: '';
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 5;
+  height: env(safe-area-inset-bottom);
+  background: #0f3d2e;
+  pointer-events: none;
+}
+
+/* Truco a 30: seis grupos de palitos en alto. Se achican lo justo para que todo entre en la pantalla.
+   27.5rem = todo lo demás del tablero (encabezado, nombre, puntos, títulos y botones). */
+.tablero-30 {
+  --palito: clamp(
+    2rem,
+    calc((100dvh - 27.5rem - max(0.75rem, env(safe-area-inset-top)) - max(0.5rem, env(safe-area-inset-bottom))) / 6),
+    3.5rem
+  );
+}

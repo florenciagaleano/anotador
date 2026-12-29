@@ -11,7 +11,7 @@ const TRAZOS = [
 
 export function Grupo({ n }: { n: number }) {
   return (
-    <svg viewBox="0 0 60 60" className="h-14 w-14 ancho:h-[clamp(3rem,9vh,5.5rem)] ancho:w-auto" aria-hidden="true">
+    <svg viewBox="0 0 60 60" className="size-[var(--palito,3.5rem)] ancho:h-[clamp(3rem,9vh,5.5rem)] ancho:w-auto" aria-hidden="true">
       {TRAZOS.slice(0, n).map((d) => (
         <path key={d} d={d} stroke="currentColor" strokeWidth={5} strokeLinecap="round" fill="none" />
       ))}
@@ -23,7 +23,7 @@ export function Grupo({ n }: { n: number }) {
 export function Palitos({ puntos }: { puntos: number }) {
   const grupos = palitos(puntos);
   return (
-    <div className="flex min-h-[11rem] flex-col items-center gap-1 ancho:min-h-[clamp(3rem,9vh,5.5rem)] ancho:flex-row ancho:justify-center ancho:gap-4" role="img" aria-label={`${puntos} ${puntos === 1 ? 'punto' : 'puntos'}`}>
+    <div className="flex min-h-[calc(var(--palito,3.5rem)*3+0.5rem)] flex-col items-center gap-1 ancho:min-h-[clamp(3rem,9vh,5.5rem)] ancho:flex-row ancho:justify-center ancho:gap-4" role="img" aria-label={`${puntos} ${puntos === 1 ? 'punto' : 'puntos'}`}>
       {grupos.map((n, i) => (
         <Grupo key={i} n={n} />
       ))}
