@@ -13,7 +13,7 @@ export const NOMBRE_CATEGORIA: Record<Categoria, string> = {
   escalera: 'Escalera', full: 'Full', poker: 'Póker', generala: 'Generala', doble: 'Doble',
 };
 
-const BASE: Record<'escalera' | 'full' | 'poker', number> = { escalera: 20, full: 30, poker: 40 };
+export const BASE: Record<'escalera' | 'full' | 'poker', number> = { escalera: 20, full: 30, poker: 40 };
 export const BONO_SERVIDA = 5;
 export const PUNTOS_GENERALA = 50;
 export const PUNTOS_DOBLE = 100;
