@@ -3,14 +3,14 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-const ROOTS = ['src', 'scripts'];
+const ROOTS = ['src', 'scripts', 'pantallas'];
 const PATTERN = /\b(?:it|test|describe|suite)\s*\.\s*(?:skip|only|todo|skipIf|runIf)\b|\b(?:xit|xdescribe|fit|fdescribe)\s*\(/;
 
 function* files(dir) {
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
     if (statSync(p).isDirectory()) yield* files(p);
-    else if (/\.test\.(t|j|mj)sx?$/.test(name)) yield p;
+    else if (/\.(test|spec)\.(t|j|mj)sx?$/.test(name)) yield p;
   }
 }
 

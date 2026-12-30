@@ -33,3 +33,8 @@ android/captures/
 .DS_Store
 Thumbs.db
 *.log
+
+# Pruebas de pantallas (generado)
+capturas/
+test-results/
+playwright-report/

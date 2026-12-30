@@ -33,7 +33,7 @@ export function PromoChica({ promo }: { promo: Promo }) {
         <span className="block text-sm leading-snug text-white/85">{promo.textoChico}</span>
       </span>
       <span className="flex shrink-0 flex-col items-center gap-1">
-        <span className="text-[11px] text-white/70">Nuestras apps</span>
+        <span className="text-xs text-white/70">Nuestras apps</span>
         <span className="whitespace-nowrap rounded-full bg-amber-400 px-4 py-2 text-sm font-bold text-[#1e3a5f]">{promo.accion}</span>
       </span>
     </a>

@@ -1,0 +1,3 @@
+# En Windows, los scripts con #! y fin de línea CRLF rompen Vitest.
+scripts/*.mjs text eol=lf
+pantallas/*.mjs text eol=lf

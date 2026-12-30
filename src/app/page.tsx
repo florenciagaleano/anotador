@@ -5,7 +5,7 @@ import { Instalar } from '@/components/Web';
 
 export default function Home() {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-6 p-6 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] ancho:max-w-4xl ancho:justify-center">
+    <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-6 p-6 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] ancho:max-w-4xl ancho:justify-center compu:max-w-5xl">
       {/* lazy: en el celu está oculto y no se descarga. */}
       <img src="/iconos/anotador-marca.webp" alt="" width={400} height={207} loading="lazy" className="mx-auto hidden h-24 w-auto ancho:block" />
       <header className="text-center">

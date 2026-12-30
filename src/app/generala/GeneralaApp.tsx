@@ -75,7 +75,7 @@ function Nueva({ onEmpezar }: { onEmpezar: (s: GeneralaState) => void }) {
           )}
         </div>
         <details open={compu} className="rounded-xl bg-white/5 p-3 compu:p-5">
-          <summary className="text-lg">Reglas</summary>
+          <summary className="py-1 text-lg">Reglas</summary>
           <label className="mt-3 flex items-center gap-3 text-base">
             <input type="checkbox" checked={servidaGana} onChange={(e) => setServidaGana(e.target.checked)} className="h-6 w-6" />
             La generala servida gana la partida
