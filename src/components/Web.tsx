@@ -15,7 +15,7 @@ export function Instalar() {
   return (
     <>
       {' · '}
-      <button onClick={() => void instalar()} className="underline">Instalar</button>
+      <button onClick={() => void instalar()} className="underline web:py-2.5">Instalar</button>
     </>
   );
 }
