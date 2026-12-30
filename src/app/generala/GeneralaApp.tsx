@@ -146,7 +146,7 @@ function Planilla({ s, set }: { s: GeneralaState; set: (s: GeneralaState | null)
         </button>
       </Encabezado>
       <div className="flex flex-1 flex-col ancho:mx-auto ancho:w-full ancho:max-w-3xl compu:grid compu:max-w-6xl compu:flex-none compu:grid-cols-[1fr_20rem] compu:items-start compu:gap-8 compu:px-6">
-        <div className={`overflow-x-auto px-2 ${r.terminada ? 'pb-72 compu:pb-4' : 'pb-4'}`}>
+        <div className={`planilla-generala overflow-x-auto px-2 ${r.terminada ? 'pb-72 compu:pb-4' : 'pb-1 ancho:pb-4'}`}>
           <table className="w-full table-fixed border-collapse text-center">
             <thead>
               <tr>
@@ -168,7 +168,7 @@ function Planilla({ s, set }: { s: GeneralaState; set: (s: GeneralaState | null)
             <tbody>
               {CATEGORIAS.map((c) => (
                 <tr key={c} className="border-t border-white/15">
-                  <th scope="row" className="py-1 pr-1 text-left text-base font-semibold ancho:text-lg compu:py-0.5">
+                  <th scope="row" className="py-0 pr-1 text-left text-base leading-tight font-semibold ancho:text-lg compu:py-0.5">
                     {NOMBRE_CATEGORIA[c]}
                   </th>
                   {s.jugadores.map((_, j) => {
@@ -181,7 +181,7 @@ function Planilla({ s, set }: { s: GeneralaState; set: (s: GeneralaState | null)
                           disabled={v !== null || r.terminada}
                           onClick={() => setCelda({ j, c })}
                           aria-label={`${NOMBRE_CATEGORIA[c]} de ${s.jugadores[j]}: ${v === null ? 'vacía' : v === 0 ? 'tachada' : v}`}
-                          className={`h-12 w-full rounded-lg text-xl font-semibold tabular-nums compu:h-[clamp(2.25rem,5.4vh,3.25rem)] ${v === null ? 'bg-white/10 active:bg-white/25 mouse:enabled:hover:bg-white/20' : 'bg-transparent'} ${celda?.j === j && celda.c === c ? 'ancho:ring-4 ancho:ring-sky-300' : ''}`}
+                          className={`block h-[var(--casilla)] w-full rounded-lg text-xl font-semibold tabular-nums compu:h-[clamp(2.25rem,5.4vh,3.25rem)] ${v === null ? 'bg-white/10 active:bg-white/25 mouse:enabled:hover:bg-white/20' : 'bg-transparent'} ${celda?.j === j && celda.c === c ? 'ancho:ring-4 ancho:ring-sky-300' : ''}`}
                         >
                           {v === null ? '' : v === 0 ? '✕' : v}
                         </button>
@@ -191,7 +191,7 @@ function Planilla({ s, set }: { s: GeneralaState; set: (s: GeneralaState | null)
                 </tr>
               ))}
               <tr className="border-t-2 border-white/50">
-                <th scope="row" className="py-3 text-left text-lg font-bold">Total</th>
+                <th scope="row" className="py-1.5 text-left text-lg font-bold ancho:py-3">Total</th>
                 {s.planilla.map((f, j) => (
                   <td key={j} className="text-2xl font-bold tabular-nums">{total(f)}</td>
                 ))}
@@ -227,7 +227,7 @@ function Planilla({ s, set }: { s: GeneralaState; set: (s: GeneralaState | null)
               <button
                 onClick={() => set(deshacer(s))}
                 disabled={s.historial.length === 0}
-                className="w-full rounded-2xl bg-white/15 py-3 text-xl font-bold active:bg-white/25 disabled:opacity-40 mouse:enabled:hover:bg-white/25"
+                className="w-full rounded-2xl bg-white/15 py-2.5 text-xl font-bold active:bg-white/25 disabled:opacity-40 mouse:enabled:hover:bg-white/25"
               >
                 ↶ Deshacer
               </button>
