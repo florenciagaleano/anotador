@@ -12,7 +12,6 @@
 /* Títulos de la portada web. */
 @utility font-titulo {
   font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  font-stretch: 112%;
 }
 
 :root {
