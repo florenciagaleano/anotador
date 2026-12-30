@@ -67,3 +67,13 @@ body::after {
     3.5rem
   );
 }
+
+/* Generala: 11 renglones. Las casillas se achican lo justo para que la planilla entre en la pantalla.
+   18.25rem = todo lo demás (encabezado, nombres largos incluidos, total, botón Deshacer y separaciones). */
+.planilla-generala {
+  --casilla: clamp(
+    2rem,
+    calc((100dvh - 18.25rem - max(0.75rem, env(safe-area-inset-top)) - max(0.75rem, env(safe-area-inset-bottom))) / 11),
+    3rem
+  );
+}
