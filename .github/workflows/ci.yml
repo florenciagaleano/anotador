@@ -25,5 +25,15 @@ jobs:
       - run: npm test
       - run: npm audit --omit=dev --audit-level=high
       - run: npm run build
+      - name: Pantallas en 13 tamaños (celu, tablet y compu)
+        run: npm run pantallas
+      - name: Guardar las capturas para mirarlas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas
+          path: capturas/
+          if-no-files-found: ignore
+          retention-days: 14
       - name: Tests de la guardia
         run: node --test .claude/hooks/guard.test.mjs

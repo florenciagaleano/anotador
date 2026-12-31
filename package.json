@@ -12,7 +12,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
-    "check:tests": "node scripts/check-no-skip.mjs"
+    "check:tests": "node scripts/check-no-skip.mjs",
+    "pantallas": "playwright test"
   },
   "dependencies": {
     "@capacitor-community/admob": "^9.1.0",
@@ -24,8 +25,10 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@capacitor/assets": "^4.0.0",
     "@capacitor/cli": "^9.2.0",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^22.0.0",
     "@types/react": "^19.3.4",

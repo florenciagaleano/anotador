@@ -32,6 +32,8 @@ Si cambiás algo de eso, actualizá `brain/apps.md` en `taller`.
 
 ## Comandos
 - `npm run typecheck && npm test && npm run build` antes de cada commit.
+- `npm run pantallas` (después del build) — abre cada pantalla en 13 tamaños, de celu de 320 px a monitor de 2560 px. Falla si algo se desliza de costado, queda tapado, atrás de los botones de Android, muy chico o con poco contraste, o si la portada en compu parece la del celu. Capturas en `capturas/index.html`.
+- Si cambia algo que se ve: corré `pantallas`, **mirá** las capturas de celu y de compu, y mostráselas a Flor antes de mergear. Pantalla nueva: sumala a `pantallas/anotador.spec.ts`. No aflojes un control para que pase.
 - `npm run check:tests` — falla si hay `.skip/.only/.todo`.
 - `node --test .claude/hooks/guard.test.mjs` — tests de la guardia.
 
