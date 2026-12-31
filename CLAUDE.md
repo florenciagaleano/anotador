@@ -38,6 +38,7 @@ Si cambiás algo de eso, actualizá `brain/apps.md` en `taller`.
 - `node --test .claude/hooks/guard.test.mjs` — tests de la guardia.
 
 ## Reglas
+- **No activar ningún tipo de monetización sin avisar antes que puede hacer pública la dirección de la titular de la cuenta.**
 - Nunca commit ni push a `main`: rama + PR, que aprueba y mergea Flor.
 - **Nunca IDs reales de AdMob en el repo.** Solo los IDs de prueba oficiales de Google. Los reales se inyectan al compilar (ver `taller/brain/anotador/publicar.md`).
 - Nunca keystores, `key.properties`, `.env*` ni `google-services.json` en el repo (están en `.gitignore`).
