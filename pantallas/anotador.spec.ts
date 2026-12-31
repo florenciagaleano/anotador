@@ -1,4 +1,4 @@
-import { test, type Page } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { MEDIDAS } from './medidas';
 import { ponerMedida, revisarEnTodas } from './revisar';
 
@@ -22,6 +22,8 @@ async function empezarGenerala(page: Page, jugadores: number) {
 
 const PANTALLAS: { nombre: string; abrir: (p: Page) => Promise<unknown>; portada?: boolean }[] = [
   { nombre: 'inicio', abrir: (p) => p.goto('/'), portada: true },
+  // El inicio de la app instalada es otro: se simula la marca que deja Android (ver src/lib/portada.ts).
+  { nombre: 'inicio-app', abrir: async (p) => { await p.addInitScript('window.androidBridge = {}'); await p.goto('/'); await expect(p.locator('html[data-app]')).toHaveCount(1); } },
   { nombre: 'truco-nueva', abrir: (p) => p.goto('/truco/') },
   { nombre: 'truco-a-15', abrir: (p) => empezarTruco(p, '15', 4) },
   { nombre: 'truco-a-30', abrir: (p) => empezarTruco(p, '30', 6) },

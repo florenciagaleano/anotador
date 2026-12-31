@@ -6,6 +6,13 @@
 @custom-variant compu (@media (min-width: 64rem) and (min-height: 30rem));
 /* Hay mouse: seguramente también teclado. */
 @custom-variant mouse (@media (hover: hover) and (pointer: fine));
+/* Solo en el navegador: en la app (Android o instalada) el inicio no cambia. Ver src/lib/portada.ts. */
+@custom-variant web (html:not([data-app]) &);
+
+/* Títulos de la portada web. */
+@utility font-titulo {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+}
 
 :root {
   color-scheme: dark;
@@ -76,4 +83,16 @@ body::after {
     calc((100dvh - 18.25rem - max(0.75rem, env(safe-area-inset-top)) - max(0.75rem, env(safe-area-inset-bottom))) / 11),
     3rem
   );
+}
+
+/* Tablero de prueba de la portada: cada palito se traza al anotarlo. */
+@media (prefers-reduced-motion: no-preference) {
+  .palitos-dibujados path {
+    stroke-dasharray: 1;
+    animation: palito-trazo 0.22s ease-out both;
+  }
+}
+@keyframes palito-trazo {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
 }

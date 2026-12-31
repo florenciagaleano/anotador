@@ -27,6 +27,7 @@ Si cambiás algo de eso, actualizá `brain/apps.md` en `taller`.
 - `npm run build` termina con `scripts/generar-sw.mjs`, que arma `out/sw.js` desde `scripts/sw-plantilla.js`.
 - `src/lib/seo.ts`: título, descripción, URL canónica e imagen para compartir. `/privacidad/` no cambia de dirección: es la que revisa Google.
 - Guías (`/como-anotar-truco/`, `/reglas-generala/`, `/planilla-generala/`): usan `components/Guia.tsx`. Los puntajes de Generala salen de `src/lib/generala.ts`. Página nueva: sumala a `RUTAS`.
+- Portada: `src/components/portada/` + `src/lib/portada.ts`. **Solo navegador:** con la variante `web:`. En la app (Android o instalada) el inicio es el de siempre: sin variante `web:`, un cambio en `page.tsx` cambia la app.
 - `src/lib/teclado.ts`: atajos de teclado, puros y con tests.
 
 ## Comandos
